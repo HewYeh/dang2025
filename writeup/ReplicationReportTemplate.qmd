@@ -294,3 +294,8 @@ Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Jour
 Shaver, P., Furman, W., & Buhrmester, D. (1985). Transition to college: Network changes, social skills, and loneliness. In S. Duck & D. Perlman (Eds.), *Understanding personal relationships: An interdisciplinary approach* (pp. 193–219). Sage Publications, Inc.
 
 Walsh, L. C., Regan, A., Twenge, J. M., & Lyubomirsky, S. (2022). What is the optimal way to give thanks? comparing the effects of gratitude expressed privately, one-to-one via text, or publicly on social media. *Affective Science*, *4*(1), 82–91. https://doi.org/10.1007/s42761-022-00150-5
+
+```{r}
+# Packages and their versions as an alternative to .renv
+sessionInfo()
+```
