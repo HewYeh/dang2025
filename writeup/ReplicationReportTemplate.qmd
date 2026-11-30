@@ -250,6 +250,28 @@ MimicModelResults <- lavaan(model=MimicModelSyntax, data = ProcessedData, std.lv
 summary(MimicModelResults)
 ```
 
+#### Model 2B: Full Parallel Mediation
+
+```{r}
+ParallelMediationModel <- ' # Measurement
+                            StatePositiveAffect   =~ Happy + Joyful + Pleased + Content + Satisfied
+                            StateGratitude        =~ Grateful + Appreciative + Thankful
+                            StateLoneliness       =~ Lonely1 + Lonely2 + Lonely3
+
+                            # Structural Regression
+                            StateGratitude        ~ A_Gratitude*Condition + PretestMood
+                            StateLoneliness       ~ A_Loneliness*Condition + PretestMood
+                            StatePositiveAffect   ~ B_Gratitude*StateGratitude + B_Loneliness*StateLoneliness + Condition + PretestMood
+
+                            # Define Indirect Effects (IEs)
+                            IE_GRAT               := A_Gratitude * B_Gratitude
+                            IE_LONELY             := A_Loneliness * B_Loneliness
+                           '
+
+ParallelMediationModelResults <- lavaan(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
+summary(ParallelMediationModelResults)
+```
+
 **Figure 2**
 
 *Average Positive Affect Scores Across Conditions (Gratitude Letter vs. Event List)*
