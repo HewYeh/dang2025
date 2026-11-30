@@ -193,10 +193,11 @@ There are a few key differences from the original study, making the present stud
 ### Analysis Code for Confirmatory Test
 
 ```{r}
+#| output: false
 # install.packages("assertthat")
 library(assertthat)
 
-install.packages("here")
+# install.packages("here")
 library("here")
 ProcessedData <- read.csv(file = here('data/ProcessedData.csv'))
 
@@ -214,7 +215,7 @@ KeyResults <- t.test(PositiveAffect_AveragedScore ~ Condition,
 
 ```{r}
 
-install.packages("rstatix")
+# install.packages("rstatix")
 library(rstatix)
 
 #Degrees of Freedom
@@ -234,11 +235,7 @@ HedgesG
 #### Model 2A: MIMIC Model
 
 ```{r}
-ProcessedData
-```
-
-```{r}
-install.packages('lavaan')
+# install.packages('lavaan')
 library('lavaan')
 MimicModelSyntax <- ' # Measurement
                       StatePositiveAffect =~ Happy + Joyful + Pleased + Content + Satisfied
@@ -293,7 +290,6 @@ boxplot(Gratitude_AveragedScore ~ Str_Condition, data = ProcessedData, main = 'A
 **Figure 4** *Average Positive Affect Across Conditions (Gratitude Letter vs. Event List)*
 
 ```{r}
-install.packages("ggplot2")
 library(ggplot2)
 
 ggplot(ProcessedData, aes(x = Condition, y = PositiveAffect_AveragedScore, color = Str_Condition, shape = Str_Condition)) +
