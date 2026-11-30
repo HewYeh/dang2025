@@ -193,21 +193,21 @@ There are a few key differences from the original study, making the present stud
 ### Analysis Code for Confirmatory Test
 
 ```{r}
-install.packages("assertthat")
+# install.packages("assertthat")
 library(assertthat)
 
 install.packages("here")
 library("here")
 ProcessedData <- read.csv(file = here('data/ProcessedData.csv'))
 
-assert_that(ncol(ProcessedData)==20)
+assert_that(ncol(ProcessedData)==21)
 ```
 
 ```{r}
 KeyResults <- t.test(PositiveAffect_AveragedScore ~ Condition,
                      alternative = "two.sided",
-                     var.equal = TRUE,
                      data = ProcessedData)
+# var.equal is not set to true to match the original study
 ```
 
 *t*(`r round(KeyResults$parameter)`) = `r round(KeyResults$statistic, 2)`, *p* = `r round(KeyResults$p.value, 3)` .
@@ -227,6 +227,29 @@ HedgesG <- J_Correction * CohenD$effsize
 HedgesG
 ```
 
+### Exploratory Analysis 1: Exclusion of Speeders
+
+### Exploratory Analysis 2: Parallel Mediation Model With Gratitude and Loneliness as Mediators
+
+#### Model 2A: MIMIC Model
+
+```{r}
+ProcessedData
+```
+
+```{r}
+install.packages('lavaan')
+library('lavaan')
+MimicModelSyntax <- ' # Measurement
+                      StatePositiveAffect =~ Happy + Joyful + Pleased + Content + Satisfied
+
+                      # Structural Regression
+                      StatePositiveAffect ~ Condition + PretestMood
+                     '
+MimicModelResults <- lavaan(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
+summary(MimicModelResults)
+```
+
 **Figure 2**
 
 *Average Positive Affect Scores Across Conditions (Gratitude Letter vs. Event List)*
@@ -242,7 +265,7 @@ boxplot(PositiveAffect_AveragedScore ~ Condition, data = ProcessedData, main = '
 ```{r}
 # Gratitude will be the composite (averaged) score of its indicators
 ProcessedData$Gratitude_AveragedScore <- rowMeans(ProcessedData[,c("Grateful", "Appreciative", "Thankful")])
-boxplot(Gratitude_AveragedScore ~ Condition, data = ProcessedData, main = 'Average Gratitude Scores by Condition', ylab = 'Average Gratitude', col = c("lightblue", "lightgreen"))
+boxplot(Gratitude_AveragedScore ~ Str_Condition, data = ProcessedData, main = 'Average Gratitude Scores by Condition', ylab = 'Average Gratitude', col = c("lightblue", "lightgreen"))
 ```
 
 **Figure 4** *Average Positive Affect Across Conditions (Gratitude Letter vs. Event List)*
@@ -251,7 +274,7 @@ boxplot(Gratitude_AveragedScore ~ Condition, data = ProcessedData, main = 'Avera
 install.packages("ggplot2")
 library(ggplot2)
 
-ggplot(ProcessedData, aes(x = Condition, y = PositiveAffect_AveragedScore, color = Condition, shape = Condition)) +
+ggplot(ProcessedData, aes(x = Condition, y = PositiveAffect_AveragedScore, color = Str_Condition, shape = Str_Condition)) +
   geom_jitter(width = 0.15, size = 2.5, alpha = 0.8) +
   labs(
     title = "Positive Affect Scores Across Condition",
