@@ -244,7 +244,7 @@ MimicModelSyntax <- ' # Measurement
                       StatePositiveAffect ~ Condition + PretestMood
                      '
 MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
-summary(MimicModelResults)
+summary(MimicModelResults, standardized = TRUE)
 ```
 
 #### Model 2B: Full Parallel Mediation
@@ -266,7 +266,7 @@ ParallelMediationModel <- ' # Measurement
                            '
 
 ParallelMediationModelResults <- sem(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
-summary(ParallelMediationModelResults)
+summary(ParallelMediationModelResults, standardized = TRUE)
 ```
 
 **Figure 2**
