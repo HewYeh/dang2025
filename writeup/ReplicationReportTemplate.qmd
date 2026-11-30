@@ -246,7 +246,7 @@ MimicModelSyntax <- ' # Measurement
                       # Structural Regression
                       StatePositiveAffect ~ Condition + PretestMood
                      '
-MimicModelResults <- lavaan(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
+MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
 summary(MimicModelResults)
 ```
 
@@ -268,7 +268,7 @@ ParallelMediationModel <- ' # Measurement
                             IE_LONELY             := A_Loneliness * B_Loneliness
                            '
 
-ParallelMediationModelResults <- lavaan(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
+ParallelMediationModelResults <- sem(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
 summary(ParallelMediationModelResults)
 ```
 
