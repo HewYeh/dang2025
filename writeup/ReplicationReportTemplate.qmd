@@ -290,6 +290,7 @@ boxplot(Gratitude_AveragedScore ~ Str_Condition, data = ProcessedData, main = 'A
 **Figure 4** *Average Positive Affect Across Conditions (Gratitude Letter vs. Event List)*
 
 ```{r}
+# install.packages("ggplot2")
 library(ggplot2)
 
 ggplot(ProcessedData, aes(x = Condition, y = PositiveAffect_AveragedScore, color = Str_Condition, shape = Str_Condition)) +
