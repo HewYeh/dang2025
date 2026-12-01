@@ -40,3 +40,7 @@ University of California San Diego
 
 # License
 License: Creative Commons Attribution-NonCommercial (CC BY-NC)
+
+# Updates
+- **2026, December 1:** Data collection began in mid-November. As of December 1st, data collection has stopped. Data will be analyzed according to the pre-registered statistical analysis plan on Zenodo.
+[![DOI](https://zenodo.org/badge/github/1400610441.svg)](https://doi.org/10.5281/zenodo.24210710)
