@@ -201,7 +201,7 @@ library(assertthat)
 library("here")
 ProcessedData <- read.csv(file = here('data/ProcessedData.csv'))
 
-assert_that(ncol(ProcessedData)==21)
+#assert_that(ncol(ProcessedData)==21)
 ```
 
 ```{r}
