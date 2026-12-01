@@ -289,6 +289,13 @@ ProcessedData$Gratitude_AveragedScore <- rowMeans(ProcessedData[,c("Grateful", "
 boxplot(Gratitude_AveragedScore ~ Str_Condition, data = ProcessedData, main = 'Average Gratitude Scores by Condition', ylab = 'Average Gratitude', col = c("lightblue", "lightgreen"))
 ```
 
+```{r}
+GratOnCondition <- lm(scale(Gratitude_AveragedScore) ~ Condition, data = ProcessedData)
+summary(GratOnCondition)
+# Note here that condition predicts .37 SD more gratitude
+# Compare that with the original study t(233.99) = -6.74, g = .85, p < .001
+```
+
 **Figure 4** *Average Positive Affect Across Conditions (Gratitude Letter vs. Event List)*
 
 ```{r}
@@ -307,8 +314,8 @@ ggplot(ProcessedData, aes(x = Condition, y = PositiveAffect_AveragedScore, color
   theme_minimal()
 ```
 
-**Figure 5**
-*Average Positive Affect By Condition (Regressing Out Pretest Mood)*
+**Figure 5** *Average Positive Affect By Condition (Regressing Out Pretest Mood)*
+
 ```{r}
 # Create Residuals
 RegressPretestMoodOut <- lm(PositiveAffect_AveragedScore ~ PretestMood, data=ProcessedData)
@@ -331,7 +338,6 @@ ggplot(ProcessedData, aes(x = Str_Condition, y = ResidualizedPositiveAffect_Aver
   color = "black"
 )
 ```
-
 
 ## References
 
