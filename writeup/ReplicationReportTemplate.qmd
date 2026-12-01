@@ -307,6 +307,32 @@ ggplot(ProcessedData, aes(x = Condition, y = PositiveAffect_AveragedScore, color
   theme_minimal()
 ```
 
+**Figure 5**
+*Average Positive Affect By Condition (Regressing Out Pretest Mood)*
+```{r}
+# Create Residuals
+RegressPretestMoodOut <- lm(PositiveAffect_AveragedScore ~ PretestMood, data=ProcessedData)
+ProcessedData$ResidualizedPositiveAffect_AverageScore <- residuals(RegressPretestMoodOut)
+
+# Create Graph
+ggplot(ProcessedData, aes(x = Str_Condition, y = ResidualizedPositiveAffect_AverageScore, color = Str_Condition, shape = Str_Condition)) +
+  geom_jitter(width = 0.15, size = 2.5, alpha = 0.8) +
+  labs(
+    title = "Positive Affect Scores Across Condition",
+    x = "Condition",
+    y = "Positive Affect (Composite Score)",
+    color = "Condition",
+    shape = "Condition"
+  ) +
+  theme_minimal()+stat_summary(
+  fun.data = mean_se, 
+  fun.args = list(mult = 1.96),
+  geom = "pointrange", 
+  color = "black"
+)
+```
+
+
 ## References
 
 Ahn, E., & Kang, H. (2023). Intention-to-treat versus as-treated versus per-protocol approaches to analysis. *Korean Journal of Anesthesiology*, *76*(6), 531–539. <https://doi.org/10.4097/kja.23278>
