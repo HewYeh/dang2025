@@ -243,8 +243,9 @@ MimicModelSyntax <- ' # Measurement
                       # Structural Regression
                       StatePositiveAffect ~ Condition + PretestMood
                      '
-MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
+MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
 summary(MimicModelResults, standardized = TRUE)
+# Note that se_def ='mc' is to ensure that standard errors of DEFINED parameters (parameters defined with a `:=`) do not use the delta method and use Monte Carlo simulation instead.
 ```
 
 #### Model 2B: Full Parallel Mediation
@@ -265,7 +266,8 @@ ParallelMediationModel <- ' # Measurement
                             IE_LONELY             := A_Loneliness * B_Loneliness
                            '
 
-ParallelMediationModelResults <- sem(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', bootstrap = 10000)
+ParallelMediationModelResults <- sem(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
+# Note that se_def ='mc' is to ensure that standard errors of DEFINED parameters (parameters defined with a `:=`) do not use the delta method and use Monte Carlo simulation instead.
 summary(ParallelMediationModelResults, standardized = TRUE)
 ```
 
