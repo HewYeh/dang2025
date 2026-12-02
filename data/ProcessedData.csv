@@ -1,0 +1,231 @@
+Int_ID,Age,Gender,RacialEthnic,PretestMood,Condition,Str_Condition,Lonely1,Lonely2,Lonely3,Appreciative,Grateful,Thankful,Content,Happy,Joyful,Pleased,Satisfied,TotalMinutesInStudy,PositiveAffect_AveragedScore,Gratitude_AveragedScore
+1,19,Female,Asian,5,0,EventList,2,4,3,6,6,6,6,4,4,6,5,4.574366666666666,5.0,6.0
+2,18,Female,White,5,1,ExperimentalLetterWriting,1,3,1,5,4,5,3,3,3,2,5,3.86145,3.2,4.666666666666667
+3,21,Female,Hispanic or Latino,4,0,EventList,4,4,3,4,5,4,4,3,3,3,4,4.912683333333334,3.4,4.333333333333333
+4,18,Female,Asian,4,0,EventList,1,2,3,5,5,5,4,4,3,4,4,6.96935,3.8,5.0
+5,21,Female,Hispanic or Latino,3,0,EventList,6,7,6,5,4,4,4,2,2,4,4,2.4244833333333333,3.2,4.333333333333333
+6,25,Female,White,5,0,EventList,2,1,2,5,4,5,6,4,4,4,5,5.333200000000001,4.6,4.666666666666667
+7,25,Male,Two or More Races,4,1,ExperimentalLetterWriting,4,5,4,5,5,5,4,3,3,3,3,4.86985,3.2,5.0
+8,21,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,5,5,4,5,5,4,4,4,4,4,4,5.130983333333333,4.0,4.666666666666667
+9,20,Female,Hispanic or Latino,4,0,EventList,3,3,2,7,7,6,5,5,5,4,4,2.9979666666666662,4.6,6.666666666666667
+10,19,Female,White,4,0,EventList,3,2,3,5,5,5,4,5,5,5,5,5.340283333333333,4.8,5.0
+11,20,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,4,3,4,7,7,7,6,6,6,6,6,1.3077,6.0,7.0
+12,20,Female,Hispanic or Latino,4,0,EventList,3,4,3,7,7,7,3,3,4,3,3,3.67935,3.2,7.0
+13,20,Female,Two or More Races,4,0,EventList,4,6,4,5,5,5,4,3,3,3,4,2.406066666666667,3.4,5.0
+14,18,Female,Asian,4,1,ExperimentalLetterWriting,4,3,4,5,6,6,5,5,5,4,6,7.3117,5.0,5.666666666666667
+15,18,Male,Asian,4,1,ExperimentalLetterWriting,1,5,1,2,4,4,4,3,2,4,2,6.4031666666666665,3.0,3.3333333333333335
+16,21,Female,Hispanic or Latino,6,0,EventList,3,3,4,5,5,6,5,5,4,4,4,5.506483333333334,4.4,5.333333333333333
+17,22,Male,Hispanic or Latino,3,0,EventList,7,5,5,5,4,4,1,3,3,2,2,4.8937333333333335,2.2,4.333333333333333
+18,21,Female,Two or More Races,4,1,ExperimentalLetterWriting,2,1,2,6,5,5,5,5,5,5,5,4.337716666666666,5.0,5.333333333333333
+19,20,Female,Two or More Races,6,0,EventList,3,2,5,2,2,2,6,4,3,3,4,5.680633333333334,4.0,2.0
+20,19,Female,Asian,5,0,EventList,3,2,4,5,5,5,4,5,4,3,3,6.289,3.8,5.0
+21,21,Non-Binary,Hispanic or Latino,4,0,EventList,4,4,5,4,4,4,3,3,3,4,3,18.705033333333333,3.2,4.0
+22,18,Female,Asian,4,0,EventList,5,7,5,3,3,4,5,3,3,3,5,4.252483333333333,3.8,3.3333333333333335
+23,21,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,1,1,1,7,7,7,6,6,6,5,5,11.873,5.6,7.0
+24,18,Female,Black or African American,5,0,EventList,4,4,4,7,7,7,6,6,6,6,6,4.800416666666666,6.0,7.0
+25,20,Male,Hispanic or Latino,6,0,EventList,1,3,1,5,5,5,4,4,4,3,3,3.0361333333333334,3.6,5.0
+26,22,Male,Hispanic or Latino,2,0,EventList,6,6,6,4,4,5,4,4,5,5,4,2.83,4.4,4.333333333333333
+27,19,Female,Two or More Races,5,0,EventList,2,1,2,6,6,6,5,3,5,3,2,2.0393833333333333,3.6,6.0
+28,21,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,2,4,2,4,5,5,4,4,4,3,3,9.741116666666667,3.6,4.666666666666667
+29,21,Female,Asian,5,1,ExperimentalLetterWriting,4,4,5,5,6,5,5,4,4,5,5,8.847199999999999,4.6,5.333333333333333
+30,19,Female,White,6,0,EventList,4,4,4,4,4,4,4,4,4,4,4,4.59185,4.0,4.0
+31,22,Female,Two or More Races,6,0,EventList,1,2,1,7,7,7,6,6,6,6,5,3.3898333333333333,5.8,7.0
+32,19,Male,Asian,4,1,ExperimentalLetterWriting,5,5,5,5,5,5,4,5,4,4,4,9.419483333333334,4.2,5.0
+33,21,Female,White,5,0,EventList,2,2,2,6,6,6,6,6,6,6,6,2.2802000000000002,6.0,6.0
+34,20,Female,Asian,4,1,ExperimentalLetterWriting,3,1,3,7,7,7,4,4,5,4,5,8.35625,4.4,7.0
+35,19,Female,Asian,4,1,ExperimentalLetterWriting,7,7,3,7,7,6,4,7,5,2,7,4.056133333333333,5.0,6.666666666666667
+36,20,Male,Hispanic or Latino,6,1,ExperimentalLetterWriting,1,5,2,7,6,6,6,3,3,5,5,6.62345,4.4,6.333333333333333
+37,22,Female,Asian,5,0,EventList,2,4,1,6,5,4,4,4,4,5,5,14.489966666666668,4.4,5.0
+38,23,Male,White,3,1,ExperimentalLetterWriting,4,6,3,7,7,7,7,5,4,5,7,3.3435166666666665,5.6,7.0
+39,21,Female,White,6,0,EventList,1,2,1,6,6,6,5,4,4,4,5,3.374616666666667,4.4,6.0
+40,20,Female,White,5,0,EventList,2,1,2,4,4,4,6,4,4,5,5,3.2697166666666666,4.8,4.0
+41,18,Female,Asian,4,0,EventList,3,3,3,5,7,5,3,5,5,5,3,4.684566666666667,4.2,5.666666666666667
+42,22,Female,Hispanic or Latino,2,0,EventList,5,5,5,4,4,4,4,4,4,3,3,1.0090666666666666,3.6,4.0
+43,22,Female,Hispanic or Latino,3,0,EventList,2,6,1,4,6,7,6,5,3,3,7,6.941,4.8,5.666666666666667
+44,19,Female,White,6,1,ExperimentalLetterWriting,1,2,1,7,6,7,7,7,6,6,6,4.709766666666667,6.4,6.666666666666667
+45,20,Female,Asian,4,0,EventList,5,3,6,4,5,6,4,2,3,4,5,5.929483333333334,3.6,5.0
+46,18,Female,Asian,6,1,ExperimentalLetterWriting,5,6,5,4,5,5,4,4,3,4,3,6.747466666666667,3.6,4.666666666666667
+47,20,Female,White,5,1,ExperimentalLetterWriting,1,2,1,6,6,6,6,6,6,6,6,5.847933333333333,6.0,6.0
+48,19,Male,other,3,1,ExperimentalLetterWriting,5,4,5,5,6,6,5,6,5,5,5,3.0873666666666666,5.2,5.666666666666667
+49,21,Male,Two or More Races,4,1,ExperimentalLetterWriting,4,3,4,5,5,5,4,5,4,4,4,7.310766666666667,4.2,5.0
+50,25,Transgender Female,White,4,1,ExperimentalLetterWriting,1,1,1,7,7,7,6,6,5,5,7,7.957966666666667,5.8,7.0
+51,19,Female,Asian,3,1,ExperimentalLetterWriting,5,4,5,5,5,5,3,3,4,3,3,3.3227166666666665,3.2,5.0
+52,21,Female,Asian,4,0,EventList,3,3,3,5,5,5,4,2,3,3,3,5.538616666666667,3.0,5.0
+53,20,Male,Asian,4,0,EventList,3,2,4,5,5,5,2,5,4,3,2,1.6033499999999998,3.2,5.0
+54,21,Female,other,3,1,ExperimentalLetterWriting,6,6,6,7,7,7,5,6,5,6,5,6.8645000000000005,5.4,7.0
+55,20,Female,Asian,3,0,EventList,6,2,5,5,6,5,6,4,4,5,6,5.255083333333333,5.0,5.333333333333333
+56,18,Male,White,2,1,ExperimentalLetterWriting,6,5,6,5,5,5,2,3,2,2,3,3.1876166666666665,2.4,5.0
+57,19,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,1,1,1,7,6,5,5,5,5,4,5,11.5004,4.8,6.0
+58,19,Female,Asian,5,1,ExperimentalLetterWriting,5,5,2,4,4,4,4,5,4,4,4,2.8812,4.2,4.0
+59,19,Female,Asian,4,1,ExperimentalLetterWriting,3,2,2,5,5,4,4,3,4,4,5,4.755,4.0,4.666666666666667
+60,19,Female,Asian,6,0,EventList,2,3,2,5,6,5,5,6,5,5,5,5.0735166666666665,5.2,5.333333333333333
+61,22,Female,Hispanic or Latino,7,0,EventList,1,1,1,7,7,7,7,7,7,7,7,3.85315,7.0,7.0
+62,18,Male,Hispanic or Latino,5,1,ExperimentalLetterWriting,6,5,5,4,4,5,3,5,4,3,4,3.6707833333333335,3.8,4.333333333333333
+63,19,Female,Two or More Races,4,0,EventList,1,2,1,7,7,7,7,7,7,7,7,3.8707,7.0,7.0
+64,21,Male,Hispanic or Latino,3,1,ExperimentalLetterWriting,7,7,5,2,2,2,2,2,2,2,2,2.5688166666666663,2.0,2.0
+65,19,Female,Asian,4,1,ExperimentalLetterWriting,5,6,4,7,7,7,4,4,4,4,4,5.5711,4.0,7.0
+66,21,Female,Hispanic or Latino,5,0,EventList,5,7,5,6,6,6,5,5,5,5,3,2.7323166666666667,4.6,6.0
+67,18,Female,Asian,6,1,ExperimentalLetterWriting,2,2,3,7,6,6,4,4,3,4,4,7.381633333333334,3.8,6.333333333333333
+68,21,Female,Asian,4,0,EventList,2,1,3,5,6,6,6,6,6,6,6,1.9677,6.0,5.666666666666667
+69,21,Female,Asian,3,1,ExperimentalLetterWriting,4,3,4,7,5,6,4,4,3,4,4,49.67835,3.8,6.0
+70,21,Prefer not to Disclose,Asian,4,0,EventList,5,5,5,4,4,4,4,4,4,4,4,3.45865,4.0,4.0
+71,21,Female,Hispanic or Latino,3,0,EventList,6,6,6,5,5,4,3,2,2,2,2,7.198416666666666,2.2,4.666666666666667
+72,19,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,7,7,7,5,7,7,5,5,3,4,5,6.2396666666666665,4.4,6.333333333333333
+73,23,Female,Hispanic or Latino,4,0,EventList,5,2,5,5,5,3,7,4,3,4,3,12.929666666666666,4.2,4.333333333333333
+74,21,Female,Asian,2,0,EventList,2,3,2,6,6,6,4,2,3,4,3,22.975649999999998,3.2,6.0
+75,18,Female,Asian,5,0,EventList,1,1,1,3,2,2,7,7,7,6,7,9.680866666666667,6.8,2.3333333333333335
+76,20,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,4,3,4,5,5,5,5,5,4,5,5,11.486366666666667,4.8,5.0
+77,20,Male,Asian,7,0,EventList,2,2,2,6,6,6,7,7,7,7,7,1.9914166666666666,7.0,6.0
+78,20,Female,Two or More Races,3,1,ExperimentalLetterWriting,3,3,4,5,5,5,2,2,2,3,4,10.492216666666668,2.6,5.0
+79,28,Male,White,6,1,ExperimentalLetterWriting,2,2,2,7,7,7,4,3,3,6,6,5.3044,4.4,7.0
+80,21,Female,Asian,4,1,ExperimentalLetterWriting,4,3,4,7,7,7,3,4,5,4,2,4.628550000000001,3.6,7.0
+81,18,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,1,2,1,5,5,5,6,5,5,6,6,6.396333333333333,5.6,5.0
+82,22,Male,Two or More Races,4,1,ExperimentalLetterWriting,2,2,1,6,7,7,5,6,6,6,5,3.0926666666666667,5.6,6.666666666666667
+83,21,Female,Asian,4,1,ExperimentalLetterWriting,5,6,5,7,7,7,4,4,4,4,3,15.155333333333335,3.8,7.0
+84,22,Male,Asian,6,1,ExperimentalLetterWriting,4,5,3,4,3,4,4,4,3,3,2,3.3846166666666666,3.2,3.6666666666666665
+85,22,Female,Two or More Races,6,1,ExperimentalLetterWriting,2,3,1,5,5,5,6,6,5,5,4,5.00155,5.2,5.0
+86,20,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,5,3,4,5,5,4,4,3,3,3,4,7.798483333333333,3.4,4.666666666666667
+87,21,Female,White,4,1,ExperimentalLetterWriting,2,2,3,5,5,5,5,5,5,4,4,3.7431666666666668,4.6,5.0
+88,20,Female,Asian,4,1,ExperimentalLetterWriting,3,3,2,6,6,5,6,6,6,6,6,7.276466666666667,6.0,5.666666666666667
+89,21,Male,Asian,4,0,EventList,4,5,3,6,6,6,4,4,4,4,4,6.78775,4.0,6.0
+90,21,Female,Asian,4,1,ExperimentalLetterWriting,6,2,6,6,5,7,3,4,4,4,4,10.213616666666667,3.8,6.0
+91,18,Female,Two or More Races,6,0,EventList,2,3,2,7,7,7,5,6,6,6,5,3.3810333333333333,5.6,7.0
+92,23,Female,White,4,1,ExperimentalLetterWriting,3,3,3,6,6,7,5,4,3,4,5,17.766333333333332,4.2,6.333333333333333
+93,21,Female,Hispanic or Latino,6,0,EventList,5,5,4,5,5,5,4,4,3,3,4,2.3982666666666663,3.6,5.0
+94,20,Female,White,4,1,ExperimentalLetterWriting,3,6,4,5,5,5,6,5,4,5,5,7.0883,5.0,5.0
+95,20,Female,Asian,4,1,ExperimentalLetterWriting,5,3,4,7,7,7,5,4,4,5,5,9.094266666666666,4.6,7.0
+96,21,Female,Asian,4,0,EventList,5,5,5,4,5,4,4,4,3,4,3,1.1999333333333333,3.6,4.333333333333333
+97,21,Female,Asian,3,1,ExperimentalLetterWriting,2,2,2,6,6,6,4,5,3,5,4,6.019783333333334,4.2,6.0
+98,18,Female,Asian,5,0,EventList,3,2,3,5,5,5,5,6,4,5,7,4.75165,5.4,5.0
+99,21,Male,White,4,1,ExperimentalLetterWriting,7,7,5,5,7,7,5,1,3,4,5,2.5885833333333332,3.6,6.333333333333333
+100,20,Female,Hispanic or Latino,4,0,EventList,5,5,5,7,7,7,6,5,6,6,3,2.3834166666666667,5.2,7.0
+101,19,Female,Hispanic or Latino,7,1,ExperimentalLetterWriting,4,6,4,7,7,7,5,6,4,7,5,16.7753,5.4,7.0
+102,20,Female,Asian,4,0,EventList,4,5,3,4,4,5,4,4,3,4,4,2.239516666666667,3.8,4.333333333333333
+103,21,Male,Asian,3,1,ExperimentalLetterWriting,6,5,6,4,4,4,2,2,2,2,2,2.74655,2.0,4.0
+104,21,Female,Asian,6,0,EventList,6,3,4,7,6,6,5,5,6,6,5,6.3193166666666665,5.4,6.333333333333333
+105,18,Female,Asian,5,1,ExperimentalLetterWriting,3,2,3,7,7,7,5,3,3,4,4,8.624416666666667,3.8,7.0
+106,19,Male,Asian,3,0,EventList,6,6,6,5,5,3,3,3,2,2,3,5.356566666666667,2.6,4.333333333333333
+107,23,Female,White,5,0,EventList,2,1,2,6,6,6,4,3,3,4,5,5.451083333333333,3.8,6.0
+108,22,Female,Hispanic or Latino,4,0,EventList,7,5,6,5,5,5,4,4,4,4,3,5.365666666666667,3.8,5.0
+109,21,Female,White,4,1,ExperimentalLetterWriting,4,2,6,5,5,5,4,5,4,5,5,3.096366666666667,4.6,5.0
+110,19,Female,Asian,4,0,EventList,5,6,4,4,4,4,3,2,2,3,3,4.093633333333333,2.6,4.0
+111,20,Female,Asian,4,0,EventList,2,1,2,6,6,6,4,4,4,5,5,2.4459166666666667,4.4,6.0
+112,22,Female,Asian,4,1,ExperimentalLetterWriting,2,4,1,6,6,6,5,4,4,6,4,95.99348333333334,4.6,6.0
+113,24,Female,White,5,0,EventList,5,6,5,4,4,4,3,3,3,2,2,7.149066666666667,2.6,4.0
+114,19,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,3,4,3,6,6,6,6,5,5,5,5,24.76353333333333,5.2,6.0
+115,19,Female,Asian,3,0,EventList,2,1,2,5,5,5,5,5,5,5,5,2.32755,5.0,5.0
+116,21,Female,Asian,6,1,ExperimentalLetterWriting,1,1,1,7,7,7,6,7,7,7,7,5.474716666666667,6.8,7.0
+117,21,Female,Asian,3,1,ExperimentalLetterWriting,1,1,1,4,5,5,5,4,5,4,3,5.5666166666666665,4.2,4.666666666666667
+118,20,Female,White,5,0,EventList,1,2,1,6,5,4,5,5,5,5,5,3.784066666666667,5.0,5.0
+119,20,Female,Asian,5,1,ExperimentalLetterWriting,7,7,7,7,7,7,4,4,4,6,4,6.827183333333333,4.4,7.0
+120,19,Female,Asian,5,0,EventList,5,5,3,4,6,5,5,5,4,5,4,3.02045,4.6,5.0
+121,20,Female,Asian,4,0,EventList,3,4,4,4,4,4,5,5,5,5,5,2.1999666666666666,5.0,4.0
+122,18,Female,Two or More Races,5,1,ExperimentalLetterWriting,1,2,2,7,7,7,5,4,4,7,4,11.439416666666666,4.8,7.0
+123,18,Female,Two or More Races,3,1,ExperimentalLetterWriting,3,3,2,6,6,6,4,3,3,2,2,3.2837666666666667,2.8,6.0
+124,21,Female,Hispanic or Latino,3,1,ExperimentalLetterWriting,5,1,1,7,7,7,5,4,5,6,4,9.19415,4.8,7.0
+125,21,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,1,1,1,7,7,7,7,7,7,7,7,7.547266666666667,7.0,7.0
+126,29,Female,Black or African American,5,1,ExperimentalLetterWriting,1,2,1,5,5,5,5,4,4,5,4,12.149666666666667,4.4,5.0
+127,20,Female,Asian,4,0,EventList,2,3,2,5,6,5,4,3,4,3,3,5.2667,3.4,5.333333333333333
+128,19,Male,I Prefer not to Answer,3,0,EventList,5,5,5,4,4,5,4,4,3,3,4,7.210966666666667,3.6,4.333333333333333
+129,20,Female,Asian,6,0,EventList,4,4,4,7,7,7,5,7,7,7,5,1.9094,6.2,7.0
+130,18,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,3,2,4,6,6,6,4,5,5,5,5,4.423683333333333,4.8,6.0
+131,21,Female,Two or More Races,7,0,EventList,1,1,1,7,7,7,7,7,7,6,5,3.683783333333333,6.4,7.0
+132,20,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,3,4,2,5,6,6,5,6,4,4,5,28.57283333333333,4.8,5.666666666666667
+133,20,Female,White,3,1,ExperimentalLetterWriting,6,6,6,4,4,4,4,3,3,2,3,5.342650000000001,3.0,4.0
+134,21,Prefer not to Disclose,I Prefer not to Answer,5,1,ExperimentalLetterWriting,1,1,1,7,7,7,5,7,7,7,6,17.417433333333335,6.4,7.0
+135,19,Female,Asian,5,0,EventList,5,4,5,6,6,7,5,4,4,5,6,4.317966666666666,4.8,6.333333333333333
+136,21,Male,Asian,3,1,ExperimentalLetterWriting,6,6,5,5,5,6,3,3,3,4,2,2.4606666666666666,3.0,5.333333333333333
+137,21,Male,Hispanic or Latino,6,0,EventList,2,3,2,6,6,6,6,6,6,5,5,3.567533333333333,5.6,6.0
+138,20,Female,Two or More Races,6,0,EventList,1,2,1,7,7,7,6,6,7,7,6,4.7722,6.4,7.0
+139,20,Female,White,5,1,ExperimentalLetterWriting,5,3,5,6,6,6,6,5,5,6,6,5.728933333333333,5.6,6.0
+140,19,Female,Asian,5,1,ExperimentalLetterWriting,3,6,2,6,6,6,5,3,4,5,5,7.12965,4.4,6.0
+141,20,Female,Asian,3,0,EventList,3,2,3,6,6,6,4,4,2,3,6,1.4845499999999998,3.8,6.0
+142,18,Female,Asian,5,1,ExperimentalLetterWriting,2,1,1,7,7,7,6,6,6,6,6,8.877583333333332,6.0,7.0
+143,20,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,2,5,2,7,7,7,5,5,4,3,6,5.0694,4.6,7.0
+144,19,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,1,1,2,7,7,7,6,5,4,4,4,16.454233333333335,4.6,7.0
+145,21,Female,Hispanic or Latino,4,0,EventList,4,5,5,7,7,7,3,4,5,5,3,14.989366666666665,4.0,7.0
+146,20,Female,Two or More Races,3,1,ExperimentalLetterWriting,3,3,3,6,6,6,3,3,3,2,2,9.148033333333332,2.6,6.0
+147,19,Female,Asian,4,1,ExperimentalLetterWriting,3,3,3,4,4,4,3,3,3,3,3,6.044433333333333,3.0,4.0
+148,22,Female,Two or More Races,4,0,EventList,4,5,6,6,6,6,4,3,3,2,3,6.643416666666667,3.0,6.0
+149,22,Female,Two or More Races,4,1,ExperimentalLetterWriting,1,1,1,7,7,7,5,7,7,7,7,3.3007666666666666,6.6,7.0
+150,19,Female,White,6,1,ExperimentalLetterWriting,1,1,1,5,5,5,6,6,6,6,6,21.474116666666664,6.0,5.0
+151,30,Female,I Prefer not to Answer,4,0,EventList,3,4,2,5,5,5,4,4,4,5,4,1.9455,4.2,5.0
+152,19,Male,Asian,6,1,ExperimentalLetterWriting,2,1,2,7,6,6,6,5,5,5,4,6.804483333333334,5.0,6.333333333333333
+153,21,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,3,4,1,3,6,6,4,4,5,3,5,18.646516666666667,4.2,5.0
+154,28,Female,Hispanic or Latino,4,0,EventList,3,2,2,6,6,6,5,4,5,5,6,1.9815166666666668,5.0,6.0
+155,20,Female,I Prefer not to Answer,3,1,ExperimentalLetterWriting,7,7,7,7,7,7,3,2,2,2,3,5.321616666666667,2.4,7.0
+156,21,Female,Hispanic or Latino,5,0,EventList,5,5,5,4,4,4,4,4,4,4,4,2.5867333333333336,4.0,4.0
+157,21,Male,Black or African American,4,1,ExperimentalLetterWriting,6,3,7,6,6,6,3,4,4,3,3,37.320299999999996,3.4,6.0
+158,20,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,4,4,5,5,5,6,5,4,4,4,4,2.148233333333333,4.2,5.333333333333333
+159,20,Male,White,5,0,EventList,4,3,5,4,4,4,4,4,3,4,5,2.7149666666666668,4.0,4.0
+160,18,Male,other,4,1,ExperimentalLetterWriting,1,1,1,7,7,7,7,6,5,7,5,5.48215,6.0,7.0
+161,19,Female,Black or African American,4,1,ExperimentalLetterWriting,5,6,6,6,7,7,4,4,3,4,4,6.5069,3.8,6.666666666666667
+162,21,Male,Asian,4,1,ExperimentalLetterWriting,1,1,1,6,5,6,5,4,5,5,5,12.436933333333334,4.8,5.666666666666667
+163,21,Female,Middle Eastern,6,0,EventList,4,5,5,6,7,7,5,4,4,4,5,5.836733333333333,4.4,6.666666666666667
+164,18,Male,Asian,3,1,ExperimentalLetterWriting,5,6,5,5,6,5,4,3,2,3,4,2.9113666666666664,3.2,5.333333333333333
+165,19,Male,Two or More Races,6,0,EventList,2,3,2,6,6,6,7,6,6,7,7,6.753866666666667,6.6,6.0
+166,18,Female,Hispanic or Latino,5,0,EventList,2,3,2,6,6,6,5,5,4,4,5,4.1966,4.6,6.0
+167,21,Female,Middle Eastern,4,1,ExperimentalLetterWriting,3,3,3,4,4,5,5,5,5,4,5,5.558333333333334,4.8,4.333333333333333
+168,21,Prefer not to Disclose,I Prefer not to Answer,4,0,EventList,5,5,5,5,5,5,4,4,3,4,4,1.7414333333333334,3.8,5.0
+169,20,Female,Two or More Races,4,0,EventList,4,4,4,6,6,6,6,6,6,6,6,1.6751,6.0,6.0
+170,22,Male,White,4,1,ExperimentalLetterWriting,6,7,5,7,7,7,5,3,3,2,2,6.324966666666667,3.0,7.0
+171,21,Female,Asian,5,1,ExperimentalLetterWriting,4,4,4,4,4,4,4,4,4,4,4,0.7820833333333332,4.0,4.0
+172,19,Male,Asian,6,0,EventList,4,5,4,4,5,5,5,5,4,5,5,9.293066666666666,4.8,4.666666666666667
+173,24,Female,other,5,0,EventList,4,4,5,6,7,6,3,3,3,5,3,11.163516666666668,3.4,6.333333333333333
+174,19,Female,Asian,5,0,EventList,3,3,3,5,4,5,4,4,4,4,6,6.172266666666667,4.4,4.666666666666667
+175,19,Male,Two or More Races,6,1,ExperimentalLetterWriting,4,4,4,5,4,4,5,5,5,4,5,5.088883333333333,4.8,4.333333333333333
+176,21,Female,Two or More Races,4,1,ExperimentalLetterWriting,3,4,3,5,5,5,4,5,4,5,4,5.643166666666667,4.4,5.0
+177,21,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,3,2,2,7,7,7,5,5,5,5,5,14.912116666666666,5.0,7.0
+178,21,Female,Asian,2,1,ExperimentalLetterWriting,6,3,5,6,6,6,4,4,3,4,4,7.474533333333333,3.8,6.0
+179,18,Female,Two or More Races,4,1,ExperimentalLetterWriting,4,5,4,7,7,7,5,5,5,5,5,4.597716666666667,5.0,7.0
+180,19,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,4,4,4,6,6,6,6,5,5,4,6,6.867733333333334,5.2,6.0
+181,20,Female,Middle Eastern,4,0,EventList,5,6,4,7,7,7,4,4,4,4,4,8.1146,4.0,7.0
+182,18,Female,Hispanic or Latino,5,1,ExperimentalLetterWriting,6,5,7,7,7,7,4,4,3,5,6,8.367633333333334,4.4,7.0
+183,21,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,5,5,5,5,5,5,5,5,5,5,5,4.3727,5.0,5.0
+184,21,Female,Asian,4,0,EventList,1,1,1,7,7,7,7,7,7,7,7,2.2969333333333335,7.0,7.0
+185,22,Female,White,5,1,ExperimentalLetterWriting,7,5,7,5,4,4,4,3,2,4,4,12.5029,3.4,4.333333333333333
+186,18,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,2,2,2,6,6,6,6,6,5,5,5,6.3833,5.4,6.0
+187,21,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,2,1,2,7,7,7,6,7,6,5,6,5.404966666666667,6.0,7.0
+188,20,Female,Asian,4,1,ExperimentalLetterWriting,5,5,5,3,2,2,4,4,4,4,4,9.647066666666666,4.0,2.3333333333333335
+189,18,Female,Asian,4,1,ExperimentalLetterWriting,4,1,3,6,7,6,4,5,3,4,4,3.9686000000000003,4.0,6.333333333333333
+190,19,Male,Asian,1,0,EventList,7,7,7,1,1,1,1,1,1,1,1,1.4698,1.0,1.0
+191,20,Female,Hispanic or Latino,6,0,EventList,1,2,1,7,7,7,7,7,7,7,4,4.650466666666667,6.4,7.0
+192,21,Female,Asian,5,0,EventList,2,1,3,6,6,6,6,6,6,5,5,2.9273000000000002,5.6,6.0
+193,19,Female,Asian,4,0,EventList,1,1,1,4,5,5,5,6,5,4,5,2.008766666666667,5.0,4.666666666666667
+194,19,Female,White,3,0,EventList,4,6,4,5,5,5,6,3,3,5,6,11.80705,4.6,5.0
+195,19,Female,Middle Eastern,5,0,EventList,4,4,4,4,4,4,4,4,4,4,4,0.89085,4.0,4.0
+196,20,Female,Asian,3,1,ExperimentalLetterWriting,5,5,6,7,4,6,3,4,4,5,5,12.116416666666668,4.2,5.666666666666667
+197,19,Male,Asian,5,1,ExperimentalLetterWriting,4,5,4,5,5,5,6,5,5,5,4,5.152633333333333,5.0,5.0
+198,20,Female,Asian,4,1,ExperimentalLetterWriting,4,5,4,6,6,5,3,4,4,4,5,28.62905,4.0,5.666666666666667
+199,20,Female,Middle Eastern,4,0,EventList,5,7,5,3,3,3,3,2,2,3,3,5.142133333333334,2.6,3.0
+200,18,Male,Asian,6,0,EventList,2,1,2,7,7,7,6,6,5,5,5,1.96445,5.4,7.0
+201,21,Female,Hispanic or Latino,5,0,EventList,3,5,1,6,6,6,4,5,4,4,5,7.30525,4.4,6.0
+202,21,Female,Asian,4,0,EventList,3,4,3,4,2,3,4,4,5,5,4,12.404916666666667,4.4,3.0
+203,21,Male,Middle Eastern,6,0,EventList,2,3,2,6,7,7,4,4,5,3,3,3.2439166666666663,3.8,6.666666666666667
+204,19,Female,Two or More Races,3,1,ExperimentalLetterWriting,1,3,1,7,7,7,7,7,7,7,7,55.492,7.0,7.0
+205,21,Male,Middle Eastern,4,1,ExperimentalLetterWriting,2,3,2,4,4,4,4,4,5,5,3,4.92805,4.2,4.0
+206,19,Female,Hispanic or Latino,4,0,EventList,6,6,6,7,7,7,5,5,5,4,4,5.8115,4.6,7.0
+207,19,Female,Two or More Races,5,0,EventList,4,3,3,5,6,5,4,4,3,4,2,19.017999999999997,3.4,5.333333333333333
+208,20,Female,Asian,4,0,EventList,4,3,5,4,3,3,5,3,3,5,5,3.3409166666666668,4.2,3.3333333333333335
+209,24,Male,Asian,6,0,EventList,7,7,7,7,7,7,3,4,1,3,3,5.327,2.8,7.0
+210,20,Female,Asian,4,0,EventList,3,5,3,5,4,3,6,4,4,4,5,11.489749999999999,4.6,4.0
+211,20,Female,Hispanic or Latino,4,0,EventList,2,5,2,5,6,6,3,4,3,3,4,2.6221666666666668,3.4,5.666666666666667
+212,25,Female,Asian,3,1,ExperimentalLetterWriting,5,3,5,6,6,6,4,5,3,4,3,2.2128,3.8,6.0
+213,21,Female,Hispanic or Latino,4,1,ExperimentalLetterWriting,6,5,6,7,7,7,4,3,3,4,5,4.369666666666666,3.8,7.0
+214,21,Female,Asian,3,1,ExperimentalLetterWriting,6,5,6,5,5,5,4,2,2,3,3,6.102116666666666,2.8,5.0
+215,18,Female,White,6,1,ExperimentalLetterWriting,2,2,2,5,6,6,5,5,5,5,5,4.012833333333334,5.0,5.666666666666667
+216,18,Male,White,4,0,EventList,2,3,3,6,5,6,3,6,4,5,4,1.7411166666666666,4.4,5.666666666666667
+217,18,Male,Asian,6,0,EventList,1,5,2,7,5,4,6,4,3,4,7,4.9318333333333335,4.8,5.333333333333333
+218,21,Female,Two or More Races,4,1,ExperimentalLetterWriting,2,2,2,7,7,7,6,5,4,6,6,13.811583333333335,5.4,7.0
+219,21,Female,White,6,1,ExperimentalLetterWriting,2,1,2,7,7,7,7,6,6,6,7,6.5034,6.4,7.0
+220,21,Female,White,7,0,EventList,1,1,1,7,7,7,7,7,7,7,7,4.204416666666666,7.0,7.0
+221,18,Female,Asian,4,1,ExperimentalLetterWriting,2,5,2,4,4,4,4,4,4,4,4,2.1296333333333335,4.0,4.0
+222,20,Female,Hispanic or Latino,6,1,ExperimentalLetterWriting,6,6,6,5,5,5,2,2,3,5,5,17.5456,3.4,5.0
+223,21,Male,Two or More Races,6,1,ExperimentalLetterWriting,2,1,2,7,7,7,7,7,7,7,7,2.0464166666666666,7.0,7.0
+224,18,Male,Asian,7,0,EventList,3,3,3,4,4,4,7,7,6,5,6,2.6793166666666663,6.2,4.0
+225,18,Male,Asian,4,1,ExperimentalLetterWriting,2,3,3,7,7,6,7,2,3,4,6,4.897316666666667,4.4,6.666666666666667
+226,21,Male,Asian,5,1,ExperimentalLetterWriting,3,2,2,5,5,5,5,4,2,4,4,2.6120333333333337,3.8,5.0
+227,19,Female,Two or More Races,6,0,EventList,1,1,2,7,7,7,6,6,7,6,6,11.4253,6.2,7.0
+228,18,Female,Asian,4,1,ExperimentalLetterWriting,5,7,5,6,7,6,7,6,5,5,6,19.21475,5.8,6.333333333333333
+229,18,Female,Asian,4,0,EventList,2,2,3,4,5,5,6,5,5,5,5,1.5401333333333334,5.2,4.666666666666667
+230,21,Male,Hispanic or Latino,5,0,EventList,4,5,2,5,5,4,4,3,3,6,3,4.6009166666666665,3.8,4.666666666666667
