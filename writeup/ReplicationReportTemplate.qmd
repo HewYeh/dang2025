@@ -65,7 +65,7 @@ Power80 = pwr.t.test(d = ComputedCohens_d,
            alternative = "two.sided")
 ```
 
-With the use of a two-tailed test, at an alpha level of $\alpha =.05$, for 80% power ($1 - \beta = .80$), we are going to need `{r} round(Power80$n,0)` participants per group. In total, that will be `{r} ceiling( 2 * Power80$n )` participants.
+With the use of a two-tailed test, at an alpha level of $\alpha =.05$, for 80% power ($1 - \beta = .80$), we are going to need `{r} ceiling(Power80$n)` participants per group. In total, that will be `{r} ceiling( 2 * Power80$n )` participants.
 
 For a balance of power and practicality, we will aim for a power level of at least 80% which will require 188 participants. An additional 10% margin will be collected in case of participant attrition for follow-up analyses which will result in collecting data until we reach `{r} ceiling(188*1.1)` participants. Considering that the study is an online survey experiment that takes less than 30 minutes, this should balance both practicality as well as statistical validity and power concerns. Data collection will have to end before the end of the Fall 2026 term.
 
@@ -249,26 +249,40 @@ summary(MimicModelResults, standardized = TRUE)
 ```
 
 #### Model 2B: Full Parallel Mediation
-
 ```{r}
-ParallelMediationModel <- ' # Measurement
-                            StatePositiveAffect   =~ Happy + Joyful + Pleased + Content + Satisfied
-                            StateGratitude        =~ Grateful + Appreciative + Thankful
-                            StateLoneliness       =~ Lonely1 + Lonely2 + Lonely3
+# Define Model Syntax
+ParallelMediationModel <- '
+    # Measurement
+    StatePositiveAffect   =~ Happy + Joyful + Pleased + Content + Satisfied
+    StateGratitude        =~ Grateful + Appreciative + Thankful
+    StateLoneliness       =~ Lonely1 + Lonely2 + Lonely3
 
-                            # Structural Regression
-                            StateGratitude        ~ A_Gratitude*Condition + PretestMood
-                            StateLoneliness       ~ A_Loneliness*Condition + PretestMood
-                            StatePositiveAffect   ~ B_Gratitude*StateGratitude + B_Loneliness*StateLoneliness + Condition + PretestMood
+    # Structural Regression
+    StateGratitude        ~ A_Gratitude*Condition + PretestMood
+    StateLoneliness       ~ A_Loneliness*Condition + PretestMood
+    StatePositiveAffect   ~ B_Gratitude*StateGratitude + B_Loneliness*StateLoneliness + Condition + PretestMood
 
-                            # Define Indirect Effects (IEs)
-                            IE_GRAT               := A_Gratitude * B_Gratitude
-                            IE_LONELY             := A_Loneliness * B_Loneliness
-                           '
+    # Define Indirect Effects (IEs)
+    IE_GRAT               := A_Gratitude * B_Gratitude
+    IE_LONELY             := A_Loneliness * B_Loneliness
+    '
 
-ParallelMediationModelResults <- sem(model=ParallelMediationModel, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
-# Note that se_def ='mc' is to ensure that standard errors of DEFINED parameters (parameters defined with a `:=`) do not use the delta method and use Monte Carlo simulation instead.
-summary(ParallelMediationModelResults, standardized = TRUE)
+# Pass Model Syntax + Custom Settings for Parameter Estimation
+ParallelMediationModelResults <- sem(
+    model     = ParallelMediationModel,     # Model Syntax
+    data      = ProcessedData,              
+    std.lv    = TRUE,                       # Standardized Latent Variables (not including Condition); Frees 1st indicator loading
+    missing   = 'fiml',                     # Full-Information Maximum Likelihood for Missing Data
+    estimator = 'MLR',                      # Maximum Likelihood With Robust Standard Errors
+    se        = 'robust',                   #
+    se_def    = 'mc',                       # Use Monte-Carlo (not Delta Method) for SEs of defined parameters (using :=)
+)
+
+# View Model Summary
+summary(
+    ParallelMediationModelResults,
+    standardized = TRUE                 # Standardize all loadings and paths; Use std.lv for paths originating from Condition
+)
 ```
 
 **Figure 2**
