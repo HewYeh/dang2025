@@ -243,8 +243,8 @@ MimicModelSyntax <- ' # Measurement
                       # Structural Regression
                       StatePositiveAffect ~ Condition + PretestMood
                      '
-MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
-summary(MimicModelResults, standardized = TRUE)
+MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc')
+summary(MimicModelResults, standardized = TRUE, ci = TRUE)
 # Note that se_def ='mc' is to ensure that standard errors of DEFINED parameters (parameters defined with a `:=`) do not use the delta method and use Monte Carlo simulation instead.
 ```
 
@@ -282,6 +282,7 @@ ParallelMediationModelResults <- sem(
 # View Model Summary
 summary(
     ParallelMediationModelResults,
+    ci = TRUE,
     standardized = TRUE                 # Standardize all loadings and paths; Use std.lv for paths originating from Condition
 )
 ```
@@ -424,3 +425,31 @@ summary(EA1, standardized = TRUE)
 ```
 
 # Note that se_def ='mc' is to ensure that standard errors of DEFINED parameters (parameters defined with a `:=`) do not use the delta method and use Monte Carlo simulation instead.
+
+```{r}
+
+# Total Effect 95% CI
+QuasiT <- lm(scale(PositiveAffect_AveragedScore) ~ Condition, data = ProcessedData)
+
+# Get 95% CIs for all betas
+confint(QuasiT)
+summary(QuasiT)
+```
+
+```{r}
+mean(ProcessedData$Age)
+sd(ProcessedData$Age)
+
+```
+
+# Baseline Mood By Condition
+
+```{r}
+library('lavaan')
+MODEL3 <- '
+PretestMoodLatent =~ PretestMood
+PretestMoodLatent ~ Condition'
+MODEL3 <- sem(model=MODEL3, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
+summary(MODEL3, standardized = TRUE)
+```
+werieworewuriewojdosfud8f9ewrwkodsuidfieo
