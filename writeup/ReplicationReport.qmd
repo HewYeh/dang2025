@@ -1,0 +1,120 @@
+---
+title: "Chat, is this real?: Replicating a Gratitude Letter Experiment in a Sample of College Students"
+subtitle: "A Partial Replication and Extension of _The Efficacy of Seven Gratitude Interventions for Promoting Subjective Well-Being_ by Dang et al. (2025, Journal of Positive Psychology)"
+author: "Hew Yeh (mayeh@ucsd.edu)"
+date: "`r format(Sys.time(), '%B %d, %Y')`"
+format:
+  pdf:
+    toc: true
+    toc_depth: 3
+    indent: true
+    geometry:
+      - top=1in
+      - bottom=1in
+      - left=1in
+      - right=1in
+---
+
+# Introduction
+
+|   Dang et al. (2025) tested the effects of 7 gratitude interventions on subjective well-being. While these interventions have already existed in the literature, their comparative outcomes are unclear as prior studies measured well-being in different ways and only tested a small set of interventions in a given study, making comparisons across excluded interventions very difficult. Dang et al. (2025) remedied this by testing a comprehensive battery of interventions and using consistent outcome measures for all conditions, allowing for direct pair-wise comparisons across interventions.
+
+#### Key Effect of Interest
+
+In Study 1, writing a gratitude letter increased positive affect the most (Dang et al., 2025). People in the gratitude letter condition had higher positive affect scores than those who wrote a list of events to serve as an active control (Hedges' *g* = .41). This replication study seeks to replicate this finding and find a similarly large effect when comparing the intervention to the active control.
+
+#### Divergences From the Original Study
+
+- **Sample:** While the original study tested United States adults through Prolific, the present replication study tested this effect in an undergraduate student sample to increase the generalizability of the effect for college students. If the key effect replicates, we will have identified an effective, accessible, and free intervention that students can practice to improve their well-being.
+
+- **Experimental Design:** This replication will reduce the number of conditions and focus on the Gratitude Letter intervention and the Events List active control.
+
+- **Extensions:** An additional measure of pre-test mood and a post-test state loneliness scale was added. In terms of statistical analysis, beyond the confirmatory *t*-test, we pre-registered structural equation models that will control for baseline mood and estimate the effect of condition on positive affect that is potentially mediated through differences in state gratitude and state loneliness.
+
+```{r}
+#| include: false
+# Step 1: Set CRAN as Default Package Source
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+
+# Step 2: Install Relevant Session Packages
+install.packages("here")
+install.packages("pwr")
+
+# Step 3: Attach Packages to Current Session
+library(here)
+library(pwr)
+
+# Step 3: Read in the Pre-Processed Data
+ProcessedData <- read.csv(file = here('data/ProcessedData.csv'))
+# Data was processed offline to protect participant prviacy. However, the .ipynb notebook used for data cleaning is accesible in the repository for this report.
+```
+
+# Method
+
+#### Sample Size Calculation
+
+Given the original effect size of *g* = .41, a power analysis was performed to see how many participants were needed to achieve 80% power using the `pwr` package. `pwr.t.test` accepts Cohen's *d* values; however, the original authors reported a Hedges' *g*. Hedges' $g$ can be thought of as a bias-corrected form of Cohen's $d$ because Cohen's $d$ is upwardly biased (especially in small samples; Hedges, 2025; Liu, 2024). With larger samples, the difference between Hedges' $g$ and Cohen's $d$ becomes minimal as the $J(x)$ correction approaches 1 with large $n$ (Hedges, 1981, pp. 112–115)[^1].
+
+[^1]: $J(x)$ is denoted as $c(m)$ in Hedges (1981).
+
+Because $g$ is the product of $J(x)\cdot d$, we can divide Hedges' $g$ by the $J(x)$ correction factor to recover Cohen's $d = \frac{g}{J(x)}$ , where $x=n_1+n_2-2$ for the correction factor $J(x)$. In Dang et al. (2025) Study 1, both the Events List and Gratitude Letter conditions had exactly $n_1=n_2=126$ participants, therefore $x = 126+126-2=250$.
+
+In our specific case, $g=.41$ and $x=250$, therefore $d = \frac{.41}{J(250)}$.
+
+Given that $J(x) = \dfrac{\Gamma\left(\frac{x}{2}\right)}{\sqrt{\frac{x}{2}}\cdot\Gamma\left(\frac{x-1}{2}\right)}$, then $J(250) = \dfrac{\Gamma\left(\frac{250}{2}\right)}{\sqrt{\frac{250}{2}}\cdot\Gamma\left(\frac{250-1}{2}\right)} = \dfrac{\Gamma(125)}{\sqrt{125}\cdot\Gamma(124.5)}$.
+
+```{r}
+# Correction Factor
+J250 = gamma(125) / (sqrt(125) * gamma(124.5))
+
+PowerResults <- pwr.t.test(
+    d = .41/J250,
+    sig.level = .05,
+    power = .80,
+    type = "two.sample", 
+    alternative = "two.sided")
+
+# The n is the number in each group. Multiply by 2 for the total number of participants to aim for.
+SampleSize <- 2*PowerResults$n
+```
+
+We calculated that we would need `{r} ceiling(SampleSize)` participants in total for our two-tailed $t$-test at $\alpha = .05$ and $1-\beta = .80$.
+
+#### Participants
+
+```{r}
+#| include: false
+
+# Compute Descriptive Statistics for Age
+MinAge  <- min(ProcessedData$Age)
+MaxAge  <- max(ProcessedData$Age)
+MeanAge <- round(mean(ProcessedData$Age), 2)
+SDAge   <- round(sd(ProcessedData$Age), 2)
+
+# Compute Descriptive Statistics for Gender
+table(ProcessedData$Gender)
+
+PercentFemale            <- round(table(ProcessedData$Gender)["Female"]                 / length(ProcessedData$Gender)*100, 2)
+PercentMale              <- round(table(ProcessedData$Gender)["Male"]                   / length(ProcessedData$Gender)*100, 2)
+PercentNonBinary         <- round(table(ProcessedData$Gender)["Non-Binary"]             / length(ProcessedData$Gender)*100, 2)
+PercentTransgenderFemale <- round(table(ProcessedData$Gender)["Transgender Female"]     / length(ProcessedData$Gender)*100, 2)
+PercentPreferNotDisclose <- round(table(ProcessedData$Gender)["Prefer not to Disclose"] / length(ProcessedData$Gender)*100, 2)
+
+# Compute Descriptive Statistics for Ethnoracial Identity
+PercentAsian                       <- round(table(ProcessedData$RacialEthnic)["Asian"]                      / length(ProcessedData$RacialEthnic), 2)
+PercentHispanicLatino              <- round(table(ProcessedData$RacialEthnic)["Hispanic or Latino"]         / length(ProcessedData$RacialEthnic), 2)
+PercentWhite                       <- round(table(ProcessedData$RacialEthnic)["White"]                      / length(ProcessedData$RacialEthnic), 2)
+PercentTwoOrMoreRaces              <- round(table(ProcessedData$RacialEthnic)["Two or More Races"]          / length(ProcessedData$RacialEthnic), 2)
+PercentMiddleEastern               <- round(table(ProcessedData$RacialEthnic)["Middle Eastern"]             / length(ProcessedData$RacialEthnic), 2)
+PercentBlackOrAfricanAmerican      <- round(table(ProcessedData$RacialEthnic)["Black or African American"]  / length(ProcessedData$RacialEthnic), 2)
+PercentOther                       <- round(table(ProcessedData$RacialEthnic)["other"]                      / length(ProcessedData$RacialEthnic), 2)
+PercentPreferNotAnswerRacialEthnic <- round(table(ProcessedData$RacialEthnic)["I Prefer not to Answer"]     / length(ProcessedData$RacialEthnic), 2)
+```
+
+A total of 230 participants were recruited through the UC San Diego SONA system where students in psychology, cognitive science, linguistics, and other fields can participate in research studies for course/extra credit. Data collection began in mid-November 2026 and ended by December 1, 2026. Participants ages ranged from `{r} MinAge` to `{r} MaxAge` (*M* = `{r} MeanAge`; *SD* = `{r} SDAge`). Participants were predomonantly female (`{r} PercentFemale`%), male (`{r} PercentMale`%), non-binary (`{r} PercentNonBinary`%), transgender female (`{r} PercentTransgenderFemale`%), and `{r} PercentPreferNotDisclose`% prefered not to disclose. Participants predominantly self-identified as Asian (`{r} PercentAsian`%), Hispanic/Latino (`{r} PercentHispanicLatino`%), White (`{r} PercentWhite`%), Two or More Races (`{r} PercentTwoOrMoreRaces`%), Middle Eastern (`{r} PercentMiddleEastern`%), Black or African American (`{r} PercentBlackOrAfricanAmerican`%), Other (`{r} PercentOther`%), and `{r} PercentPreferNotAnswerRacialEthnic`% prefered not to answer.
+
+#### Ethics
+
+All of the present research was approved by the Institutional Review Board at UC San Diego under Protocol 811391, Reproducibility of Psychological Science and Instruction.
+
+####
