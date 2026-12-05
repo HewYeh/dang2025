@@ -240,6 +240,7 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
         data      = DataSource,
         missing   = 'fiml',
         estimator = 'MLR',
+        se_def = 'monte.carlo' # Bootstrap the SEs of the user defined variables only (e.g., IndirectEffect := APath*BPath)
     )
 }
 ```
@@ -251,12 +252,12 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
 ```{r}
 
 MIMICModelSyntax <-'
-# Measurement
-StatePositiveAffect =~ Happy + Joyful + Pleased + Content + Satisfied
+    # Measurement
+    StatePositiveAffect =~ Happy + Joyful + Pleased + Content + Satisfied
 
-# Structural Regression
-StatePositiveAffect ~ MainEffect*Condition + PretestMood
-'
+    # Structural Regression
+    StatePositiveAffect ~ MainEffect*Condition + PretestMood
+    '
 
 MIMICModel <- SANDWICH_SEM(ModelSyntax = MIMICModelSyntax, DataSource = ProcessedData)
 summary(MIMICModel, standardized = TRUE)
@@ -276,7 +277,7 @@ Latent positive affect scores did not significantly differ by condition, $\beta 
 ### Exploratory Analysis 3: Full Parallel Mediation Model
 ```{r}
 # Define Model Syntax
-ParallelMediationModel <- '
+ParallelMediationModelSyntax <- '
     # Measurement
     StatePositiveAffect   =~ Happy + Joyful + Pleased + Content + Satisfied
     StateGratitude        =~ Grateful + Appreciative + Thankful
@@ -291,7 +292,12 @@ ParallelMediationModel <- '
     IE_GRAT               := A_Gratitude * B_Gratitude
     IE_LONELY             := A_Loneliness * B_Loneliness
     '
+ParallelMediationModel <- SANDWICH_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
+summary(ParallelMediationModel, standardized = TRUE)
+ParallelMediationParameters <- parameterEstimates(ParallelMediationModel, standardized = TRUE)
+ParallelMediationParameters
 ```
+
 
 # Discussion
 
