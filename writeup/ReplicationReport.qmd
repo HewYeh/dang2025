@@ -39,10 +39,10 @@ In Study 1, writing a gratitude letter increased positive affect the most @dang2
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 
 # Step 2: Install Relevant Session Packages
+# install.packages("effsize")
 # install.packages("here")
 # install.packages("lavaan")
 # install.packages("pwr")
-install.packages("effsize")
 
 # Step 3: Attach Packages to Current Session
 library(effsize)
@@ -262,17 +262,20 @@ MIMICModelSyntax <-'
 MIMICModel <- SANDWICH_SEM(ModelSyntax = MIMICModelSyntax, DataSource = ProcessedData)
 summary(MIMICModel, standardized = TRUE)
 
-MIMICParameters <- parameterEstimates(MIMICModel, standardized = TRUE)
-MIMICParameters
+standardizedSolution_boot_ci(MIMICModel, standardized = "")
 
-MIMIC_Beta   <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "std.lv"], 2)
-MIMIC_SE     <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "se"], 2)
-MIMIC_LCL    <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "ci.lower"], 2)
-MIMIC_UCL    <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "ci.upper"], 2)
-MIMIC_PValue <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "pvalue"],2)
+
+# MIMICParameters <- parameterEstimates(MIMICModel, standardized = "std.nox")
+# MIMICParameters
+
+# MIMIC_Beta   <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "std.lv"], 2)
+# MIMIC_SE     <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "se"], 2)
+# MIMIC_LCL    <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "ci.lower"], 2)
+# MIMIC_UCL    <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "ci.upper"], 2)
+# MIMIC_PValue <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "pvalue"],2)
+# Latent positive affect scores did not significantly differ by condition, $\beta =$ `{r} MIMIC_Beta`, $SE =$ `{r} MIMIC_SE`, 95% CI [`{r} MIMIC_LCL`, `{r} MIMIC_UCL`], $p =$ `{r} MIMIC_PValue`.
 ```
 
-Latent positive affect scores did not significantly differ by condition, $\beta =$ `{r} MIMIC_Beta`, $SE =$ `{r} MIMIC_SE`, 95% CI [`{r} MIMIC_LCL`, `{r} MIMIC_UCL`], $p =$ `{r} MIMIC_PValue`.
 
 ### Exploratory Analysis 3: Full Parallel Mediation Model
 ```{r}
@@ -286,17 +289,36 @@ ParallelMediationModelSyntax <- '
     # Structural Regression
     StateGratitude        ~ A_Gratitude*Condition + PretestMood
     StateLoneliness       ~ A_Loneliness*Condition + PretestMood
-    StatePositiveAffect   ~ B_Gratitude*StateGratitude + B_Loneliness*StateLoneliness + Condition + PretestMood
+    StatePositiveAffect   ~ B_Gratitude*StateGratitude + B_Loneliness*StateLoneliness + DirectEffect*Condition + PretestMood
 
     # Define Indirect Effects (IEs)
     IE_GRAT               := A_Gratitude * B_Gratitude
     IE_LONELY             := A_Loneliness * B_Loneliness
+
+    # Control for Covariance of Gratitude and Loneliness
     '
-ParallelMediationModel <- SANDWICH_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
-summary(ParallelMediationModel, standardized = TRUE)
-ParallelMediationParameters <- parameterEstimates(ParallelMediationModel, standardized = TRUE)
-ParallelMediationParameters
+
+# ParallelMediationModel <- SANDWICH_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
+# ParallelMediationSummary <- summary(ParallelMediationModel, standardized = TRUE)
+# ParallelMediationParameters <- parameterEstimates(ParallelMediationModel, standardized = "std.nox")
+
+# ParallelMediationParameters
+# PM_IE_GRAT_Beta <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "std.lv"], 2) 
+# PM_IE_GRAT_SE   <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "se"], 2)
+# PM_IE_GRAT_LCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "ci.lower"], 2)
+# PM_IE_GRAT_UCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "ci.upper"], 2)
+
+# PM_IE_LONELY_Beta <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "std.lv"], 2) 
+# PM_IE_LONELY_SE   <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "se"], 2) 
+# PM_IE_LONELY_LCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "ci.lower"], 2) 
+# PM_IE_LONELY_UCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "ci.uppper"], 2) 
+
+# PM_DirectEffectCondition_Beta 
+# PM_DirectEffectCondition_SE
+# PM_DirectEffectCondition_LCL
+# PM_DirectEffectCondition_UCL
 ```
+
 
 
 # Discussion
@@ -340,3 +362,5 @@ AchievedPower <- round(AchievedPower$power*2, 2)
 - Differences from original study:
 
   - Additionally, rather than immediately measuring positive affect after the intervention, I will first measure state loneliness and state gratitude. Thinking about loneliness prior to measuring state positive affect may attenuate positive affect scores; however, this was necessary for the exploratory mediation model to satisfy temporal precedence of the mediators. Furthermore, rather than having the full 20-item emotion matrix that the original researchers used, I separated the measurements into three blocks. The order of the blocks (loneliness, gratitude, and positive affect) are the same across participants; however, the order in which each individual item within the block appears is random. Lastly, participants for the original study were recruited from Prolific; however, the current study will recruit University of Califonia 9 San Diego undergraduate students to participate, which will extend the findings to a student population
+
+  - Covariance of mediators
