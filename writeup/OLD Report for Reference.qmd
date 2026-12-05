@@ -245,6 +245,7 @@ MimicModelSyntax <- ' # Measurement
                      '
 MimicModelResults <- sem(model=MimicModelSyntax, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc')
 summary(MimicModelResults, standardized = TRUE, ci = TRUE)
+lavInspect(MimicModelResults, "npar")
 # Note that se_def ='mc' is to ensure that standard errors of DEFINED parameters (parameters defined with a `:=`) do not use the delta method and use Monte Carlo simulation instead.
 ```
 
@@ -420,7 +421,8 @@ MimicModelSyntaxCovaryTime <- ' # Measurement
                       # Structural Regression
                       StatePositiveAffect ~ Condition + PretestMood + TotalMinutesInStudy
                      '
-EA1 <- sem(model=MimicModelSyntaxCovaryTime, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
+EA1 <- sem(model=MimicModelSyntaxCovaryTime, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc'
+, bootstrap = 10000)
 summary(EA1, standardized = TRUE)
 ```
 
@@ -452,4 +454,5 @@ PretestMoodLatent ~ Condition'
 MODEL3 <- sem(model=MODEL3, data = ProcessedData, std.lv = TRUE, missing = 'fiml', estimator = 'MLR', se = 'robust', se_def='mc', bootstrap = 10000)
 summary(MODEL3, standardized = TRUE)
 ```
+
 werieworewuriewojdosfud8f9ewrwkodsuidfieo
