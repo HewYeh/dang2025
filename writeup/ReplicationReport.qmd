@@ -188,7 +188,7 @@ CTHG95_LOWER    <- round(CTHedgesG$conf.int['lower'], 2)
 CTHG95_UPPER    <- round(CTHedgesG$conf.int['upper'], 2)
 ```
 
-A *t*-test was computed to assess the difference in mean positive affect scores across condition. Mean positive affect scores did not differ by condition, $t$(`{r} CTdegfr`) = `{r} CTTestStatistic`, $p =$ `{r} CTPValue`, $g =$ `{r} CTHG` (95% CI [`{r} CTHG95_LOWER`%, `{r} CTHG95_UPPER`%])
+A *t*-test was computed to assess the difference in mean positive affect scores across condition. Mean positive affect scores did not differ by condition, $t$(`{r} CTdegfr`) = `{r} CTTestStatistic`, $p =$ `{r} CTPValue`, $g =$ `{r} CTHG` (95% CI \[`{r} CTHG95_LOWER`%, `{r} CTHG95_UPPER`%\])
 
 ## Exploratory Analysis 1
 
@@ -216,7 +216,7 @@ TFHG95_LOWER    <- round(CTHedgesG$conf.int['lower'], 2)
 TFHG95_UPPER    <- round(CTHedgesG$conf.int['upper'], 2)
 ```
 
-A *t*-test was computed to assess the difference in mean positive affect scores across condition after removing participants who spent a total time in the study less than that of two standard deviations below the median time spent. Because that cutoff value is actually `{r} round(CutoffTime, 2)` minutes, no one was excluded. Just like in the confirmatory test, positive affect scores did not differ by condition, $t$(`{r} TFdegfr`) = `{r} TFTestStatistic`, p = `{r} TFPValue`, $g =$ `{r} TFHG` (95% CI[`{r} TFHG95_LOWER`%, `{r} TFHG95_UPPER`])
+A *t*-test was computed to assess the difference in mean positive affect scores across condition after removing participants who spent a total time in the study less than that of two standard deviations below the median time spent. Because that cutoff value is actually `{r} round(CutoffTime, 2)` minutes, no one was excluded. Just like in the confirmatory test, positive affect scores did not differ by condition, $t$(`{r} TFdegfr`) = `{r} TFTestStatistic`, p = `{r} TFPValue`, $g =$ `{r} TFHG` (95% CI\[`{r} TFHG95_LOWER`%, `{r} TFHG95_UPPER`\])
 
 ## Exploratory Analysis 2
 
@@ -261,23 +261,16 @@ MIMICModelSyntax <-'
 
 MIMICModel <- SANDWICH_SEM(ModelSyntax = MIMICModelSyntax, DataSource = ProcessedData)
 summary(MIMICModel, standardized = TRUE)
-
-standardizedSolution_boot_ci(MIMICModel, standardized = "")
-
-
-# MIMICParameters <- parameterEstimates(MIMICModel, standardized = "std.nox")
-# MIMICParameters
-
-# MIMIC_Beta   <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "std.lv"], 2)
-# MIMIC_SE     <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "se"], 2)
-# MIMIC_LCL    <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "ci.lower"], 2)
-# MIMIC_UCL    <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "ci.upper"], 2)
-# MIMIC_PValue <- round(MIMICParameters[MIMICParameters$label == "MainEffect", "pvalue"],2)
-# Latent positive affect scores did not significantly differ by condition, $\beta =$ `{r} MIMIC_Beta`, $SE =$ `{r} MIMIC_SE`, 95% CI [`{r} MIMIC_LCL`, `{r} MIMIC_UCL`], $p =$ `{r} MIMIC_PValue`.
 ```
 
+<!--@WARNING: Hard-Coded Values Incoming-->
+
+Condition did not significantly predict differences in latent state positive affect scores[^2], $\beta = .09, p =.45$.
+
+[^2]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
 ### Exploratory Analysis 3: Full Parallel Mediation Model
+
 ```{r}
 # Define Model Syntax
 ParallelMediationModelSyntax <- '
@@ -296,30 +289,20 @@ ParallelMediationModelSyntax <- '
     IE_LONELY             := A_Loneliness * B_Loneliness
 
     # Control for Covariance of Gratitude and Loneliness
+    StateGratitude ~~ StateLoneliness
     '
 
-# ParallelMediationModel <- SANDWICH_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
-# ParallelMediationSummary <- summary(ParallelMediationModel, standardized = TRUE)
-# ParallelMediationParameters <- parameterEstimates(ParallelMediationModel, standardized = "std.nox")
-
-# ParallelMediationParameters
-# PM_IE_GRAT_Beta <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "std.lv"], 2) 
-# PM_IE_GRAT_SE   <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "se"], 2)
-# PM_IE_GRAT_LCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "ci.lower"], 2)
-# PM_IE_GRAT_UCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_GRAT", "ci.upper"], 2)
-
-# PM_IE_LONELY_Beta <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "std.lv"], 2) 
-# PM_IE_LONELY_SE   <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "se"], 2) 
-# PM_IE_LONELY_LCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "ci.lower"], 2) 
-# PM_IE_LONELY_UCL  <- round(ParallelMediationParameters[ParallelMediationParameters$label == "IE_LONELY", "ci.uppper"], 2) 
-
-# PM_DirectEffectCondition_Beta 
-# PM_DirectEffectCondition_SE
-# PM_DirectEffectCondition_LCL
-# PM_DirectEffectCondition_UCL
+ParallelMediationModel <- SANDWICH_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
+summary(ParallelMediationModel, standardized = TRUE)
 ```
 
+<!--@WARNING Hard-Coded Values for SEM Incoming-->
 
+IE Grat $\beta = .15^{**}, p < .01$
+
+IE Lonely $\beta = -.01, p = .88$
+
+Direct Effect $\beta=-.05, p =. 63$
 
 # Discussion
 
