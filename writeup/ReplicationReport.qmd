@@ -302,7 +302,9 @@ IE Grat $\beta = .15^{**}, p < .01$
 
 IE Lonely $\beta = -.01, p = .88$
 
-Direct Effect $\beta=-.05, p =. 63$
+Direct Effect $\beta=-.05, p =63$
+
+INSERT Diagram
 
 # Discussion
 
@@ -317,7 +319,19 @@ Direct Effect $\beta=-.05, p =. 63$
 
 *Pre-Registered Parallel Mediation Model*
 
-![](images/Figure1ProposedSEM.png) *Note:* Pretest mood is covaried along all paths but is omitted for simplicity in this figure.
+![](images/Figure1ProposedSEM.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
+
+**Figure 2**
+
+*Pre-Registered Multiple Indicators, Multiple Causes (MIMIC) Model Results*
+
+*Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
+
+**Figure 3**
+
+*Pre-Registered Parallel Mediation Model Results*
+
+*Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure. Covariances between state postiive affect and state loneliness were freely estimated but also omitted for simplicity.
 
 \newpage
 
