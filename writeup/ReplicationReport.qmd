@@ -26,31 +26,31 @@ csl: https://www.zotero.org/styles/apa
 
 #### Key Effect of Interest
 
-In Study 1, writing a gratitude letter increased positive affect the most @dang2025 . People in the gratitude letter condition had higher positive affect scores than those who wrote a list of events to serve as an active control (Hedges' *g* = .41). This replication study seeks to replicate this finding and find a similarly large effect when comparing the intervention to the active control.
+In Study 1, writing a gratitude letter increased positive affect the most @dang2025. People in the gratitude letter condition had higher average positive affect scores than those who wrote a list of events to serve as an active control (Hedges' *g* = .41). This replication study seeks to replicate this finding and find a similarly large effect when comparing the intervention to the active control.
 
 #### Divergences From the Original Study
 
-- **Sample:** While the original study tested United States adults through Prolific, the present replication study tested this effect in an undergraduate student sample to increase the generalizability of the effect for college students. If the key effect replicates, we will have identified an effective, accessible, and free intervention that students can practice to improve their well-being. The original study collected $N=252$ that were divided into $n = 126$ for both groups. The present study collected $N=230$ with the Events List having $n=109$ and the Gratitude Letter condition having $n=121$.
+- **Sample:** While the original study tested United States adults through Prolific, the present replication study tested this effect in an undergraduate sample to increase the generalizability of the effect in college students. If the key effect replicates, we will have identified an effective, accessible, and free intervention that students can practice to improve their well-being. The original study collected $N=252$ that were divided into $n = 126$ for both groups. The present study collected $N=230$ with the events list condition having $n=109$ and the gratitude letter condition having $n=121$.
 
-- **Experimental Design:** This replication will reduce the number of conditions and focus on the Gratitude Letter intervention and the Events List active control.
+- **Experimental Conditions and Outcome Measures:** This replication reduced the number of conditions and focused on the gratitude letter and the events list conditions. This study also only measured positive affect for the dependent variable as opposed to also including negative affect and life satisfaction.
 
 - **Additional Measures:** Additional measures of pretest mood and state loneliness were added. Additionally, the outcomes were measured differently with state loneliness being measured before state gratitude and state positive affect.
 
-- **Extensions:** An additional measure of pre-test mood and a post-test state loneliness scale was added. In terms of statistical analysis, beyond the confirmatory *t*-test, we pre-registered structural equation models that will control for baseline mood and estimate the effect of condition on positive affect that is potentially mediated through differences in state gratitude and state loneliness.
+- **Extensions:** In terms of statistical analysis, beyond the confirmatory *t*-test, we pre-registered structural equation models that control for baseline mood and estimate the effect of condition on positive affect that is potentially mediated through differences in state gratitude and state loneliness.
 
 ```{r}
-#| include: false
+#| include: true
 #| label: Packages-ImportData-SetSeed
 
 # Step 1: Set CRAN as Default Package Source
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 
 # Step 2: Install Relevant Session Packages
-# install.packages("effsize")
+install.packages("effsize")
 install.packages("ggplot2")
-# install.packages("here")
-# install.packages("lavaan")
-# install.packages("pwr")
+install.packages("here")
+install.packages("lavaan")
+install.packages("pwr")
 
 # Step 3: Attach Packages to Current Session
 library(effsize)
@@ -61,7 +61,7 @@ library(pwr)
 
 # Step 3: Read in the Pre-Processed Data
 ProcessedData <- read.csv(file = here('data/ProcessedData.csv'))
-# Data was processed offline to protect participant prviacy. However, the .ipynb notebook used for data cleaning is accesible in the repository for this report.
+# Raw data were processed offline to protect participant prviacy. However, the .ipynb notebook used for data cleaning is accesible in the repository for this report.
 
 # Step 4: Set Seed for Bootstrapped Estimates
 set.seed(0xDECAF)
@@ -72,7 +72,7 @@ set.seed(0xDECAF)
 ## Participants
 
 ```{r}
-#| include: false
+#| include: true
 #| label: Participant-Descriptive-Statistics
 
 # Compute Descriptive Statistics for Age
@@ -115,7 +115,7 @@ Participants were asked to indicate their age, gender identity, and racial ident
 
 #### ***Mood***
 
-On a scale from (1) *Very Bad* to (7) *Very Good*, participants responsded to a 1-item question "How are you feeling right now?" This is a measure that was not present in the original study. However, this allows us to control for baseline mood without measuring people's positive affect scores in the same way twice.
+On a scale from (1) *Very Bad* to (7) *Very Good*, participants responded to a 1-item question: "How are you feeling right now?" This is a measure that was not present in the original study. However, this allows us to control for baseline mood without measuring people's positive affect scores in the same way twice.
 
 #### ***State Loneliness***
 
@@ -123,9 +123,9 @@ On a scale from (1) *Not at All* to (7) *Very Much*, participants indicated thei
 
 #### ***State Gratitude***
 
-On a scale from (1) *Strongly Disagree* to (7) *Strongly Agree*, participants rated how much they agreed with three adjectives: "grateful," "appreciative," and "thankful". The order of these items were randomized. This scale also demonstrated good internal consistency in the original study, McDonald's $\omega$ = .93 [@dang2025].[^2]
+On a scale from (1) *Strongly Disagree* to (7) *Strongly Agree*, participants rated how much they agreed with three adjectives: "grateful," "appreciative," and "thankful". The order of these items were randomized. This scale also demonstrated good internal consistency in the original study, McDonald's $\omega$ = .93 [@dang2025].[^1]
 
-[^2]: McDonald's Omega describes the proportion of variance in the indicators that is explained by a general latent factor compared to the overall amount of variance in the indicators. The highest score is 1. $\omega = \dfrac{\left(\sum_{i=1} ^k\lambda_i\right)^2}{\left(\sum_{i=1}^k\lambda_{i}\right)^2+\sum_{i=1}^k\psi_i}$, where $\psi_i:=1-\lambda_i^2$.
+[^1]: McDonald's Omega describes the proportion of variance in the indicators that is explained by a general latent factor compared to the overall amount of variance in the indicators. The highest score is 1. $\omega = \dfrac{\left(\sum_{i=1} ^k\lambda_i\right)^2}{\left(\sum_{i=1}^k\lambda_{i}\right)^2+\sum_{i=1}^k\psi_i}$, where $\psi_i:=1-\lambda_i^2$.
 
 #### ***State Positive Affect***
 
@@ -133,7 +133,7 @@ On a scale from (1) *Strongly Disagree* to (7) *Strongly Agree*, participants ra
 
 ## Procedure
 
-Participants were recruited from UC San Diego' SONA system that would route them to an online survey experiment written using jsPsych [@deleeuw2023]. After reading and providing informed consent, participants were welcomed into the study and filled out demographic information about their age, gender identity, and racial identity. After, participants answered a pretest mood question. Participants were then randomly assigned to either the events list (active control) or experimental letter condition.
+Participants were recruited from UC San Diego's SONA system website that would route students to an online survey experiment written using jsPsych [@deleeuw2023]. After reading and providing informed consent, participants were welcomed into the study and filled out demographic information about their age, gender identity, and racial identity. After, participants answered a pretest mood question. Participants were then randomly assigned to either the events list (active control) or experimental letter condition.
 
 The prompts that were used for these conditions mirror the @dang2025 study and have been used previously in the literature.
 
@@ -155,11 +155,11 @@ To maintain parity with the original study, across both conditions, participants
 
 > "As you write, don’t worry about perfect grammar and spelling, and remember that anything you write will remain strictly confidential. Should an experimenter read this entry in the future, it will be identifiable only by a participant number and not by your name" [@dang2025].
 
-Directly after the intervention, participants are asked to respond to Likert scales in the form of an emotion matrix. Three blocks measured state loneliness, state gratitude, and state positive affect separately. The order of the items within each block were randomized; however, the order of the blocks were kept the same to satisfy temporal precedence of the mediators. Finally participants are asked to pass an AI Captcha that uses invisible text, are thanked for their participation in the study, and are debriefed on the study's goals, design, and the literature that inspired this study. Upon completion, the jsPsych experiment website will redirect students to SONA, where participants are awarded research credits for their participation that can be used to fulfill course requirements or confer extra credit. Participants that did not finish the study also received SONA credits. Data collection began in mid-November 2026 and ended by December 1, 2026.
+Directly after the intervention, participants were asked to respond to likert scales in the form of an emotion matrix. Three blocks measured state loneliness, state gratitude, and state positive affect separately. The order of the items within each block were randomized; however, the order of the blocks were kept the same to satisfy temporal precedence of the mediators. Finally participants were asked to pass an AI Captcha that uses invisible text, are thanked for their participation in the study, and are debriefed on the study's goals, design, and the literature that inspired this study. Upon completion, the jsPsych experiment website redirected students back to SONA, where participants were awarded research credits for their participation that can be used to fulfill course requirements or confer extra credit. Participants that started but did not finish the study also received SONA credits. Data collection began in mid-November 2026 and ended by December 1, 2026.
 
 ## Pre-Registration and Data and Code Availability
 
-Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code is available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and adressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>. The study's experiment website can be accessed at: <https://hewyeh.github.io/dang2025/>
+Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code is available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and addressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in the final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>. The study's experiment website can be accessed at: <https://hewyeh.github.io/dang2025/>.
 
 ## Statistical Analysis Plan
 
@@ -167,11 +167,11 @@ Data collection procedures, jsPsych code for data collection, and statistical an
 
 All analyses used the R programming language [@RCoreTeam]. Data cleaning was performed in Python using the `Pandas` package.
 
-## Sample Size Calculation
+### Sample Size Calculation
 
-Given the original effect size of *g* = .41, a power analysis was performed to see how many participants were needed to achieve 80% power using the `pwr` package. `pwr.t.test` accepts Cohen's *d* values; however, the original authors reported a Hedges' *g*. Hedges' $g$ can be thought of as a bias-corrected form of Cohen's $d$ because Cohen's $d$ is upwardly biased, especially in small samples [@hedges2026; @liu2024]. With larger samples, the difference between Hedges' $g$ and Cohen's $d$ becomes minimal as the $J(x)$ correction approaches 1 with large $n$ [@hedges1981, pp. 112–115][^1].
+Given the original effect size of *g* = .41, a power analysis was performed to calculate how many participants were needed to achieve 80% power using the `pwr` package. `pwr.t.test` accepts Cohen's *d* values; however, the original authors reported a Hedges' *g*. Hedges' $g$ can be thought of as a bias-corrected form of Cohen's $d$ because Cohen's $d$ is upwardly biased, especially in small samples [@hedges2026; @liu2024]. With larger samples, the difference between Hedges' $g$ and Cohen's $d$ becomes minimal as the $J(x)$ correction approaches 1 with large $n$ [@hedges1981, pp. 112–115][^2].
 
-[^1]: $J(x)$ is denoted as $c(m)$ in @hedges1981.
+[^2]: $J(x)$ is denoted as $c(m)$ in @hedges1981.
 
 Because $g$ is the product of $J(x)\cdot d$, we can divide Hedges' $g$ by the $J(x)$ correction factor to recover Cohen's $d = \frac{g}{J(x)}$ , where $x=n_1+n_2-2$ for the correction factor $J(x)$. In @dang2025 Study 1, both the Events List and Gratitude Letter conditions had exactly $n_1=n_2=126$ participants, therefore $x = 126+126-2=250$.
 
@@ -180,8 +180,10 @@ In our specific case, $g=.41$ and $x=250$, therefore $d = \frac{.41}{J(250)}$.
 Given that $J(x) = \dfrac{\Gamma\left(\frac{x}{2}\right)}{\sqrt{\frac{x}{2}}\cdot\Gamma\left(\frac{x-1}{2}\right)}$, then $J(250) = \dfrac{\Gamma\left(\frac{250}{2}\right)}{\sqrt{\frac{250}{2}}\cdot\Gamma\left(\frac{250-1}{2}\right)} = \dfrac{\Gamma(125)}{\sqrt{125}\cdot\Gamma(124.5)}$.
 
 ```{r}
-#| include: false
+#| include: true
 #| label: APrioriSampleSizeAnalysis
+
+
 # Correction Factor
 J250 = gamma(125) / (sqrt(125) * gamma(124.5))
 
@@ -200,7 +202,7 @@ Using $d = \frac{.41}{J(250)}$, we calculated that we would need `{r} ceiling(Sa
 
 ### Data Cleaning
 
-All data and code are publically available. To protect participant privacy, we removed answers from free-responses and recoded ethnoracial categories. The final dataset includes a newly formed participant ID, age, gender, ethnoracial identity, experimental condition, total time spent in study, likert scale scores (1-7) used to measure mood, loneliness, gratitude, and positive affect, as well as computed global positive affect and gratitude scores (calculated using averages of their respective indicators). The code for data cleaning is available at \<<https://github.com/HewYeh/dang2025/blob/main/DataProcessing/DataProcessingScript.ipynb>\>.
+To protect participant privacy, data cleaning was done offline. We removed answers from free-responses and recoded ethnoracial and gender categories. The final dataset includes a newly formed participant ID, age, gender, racial identity, experimental condition, total time spent in study, likert scale scores (1-7) used to measure mood, loneliness, gratitude, and positive affect, as well as computed global positive affect and gratitude scores (calculated using averages of their respective indicators). The code for data cleaning is available at \<<https://github.com/HewYeh/dang2025/blob/main/DataProcessing/DataProcessingScript.ipynb>\>.
 
 ### Exclusion Criteria
 
@@ -208,7 +210,7 @@ In the original study, no participants were excluded @dang2025. Similarly, this 
 
 ### Key Confirmatory Test: *t*-Test Comparing Positive Affect Across Conditions
 
-To assess whether the intervention was effective, we computed positive affect scores for each person by averaging across its 5 indicators and compared these mean scores across conditions. We set $\alpha = .05$ and use the `t.test` function in R. The original pre-registered method for calculating our effect size involved computing a Cohen's *d* and manually computing and applying Hedges' $J(x)$ correction factor. However, to better match the original study's analyses, we used the `effsize` package which has a built-in Hedges correction option, Additionally, pre-registered code called the `t.test` function and passed `var.equal = TRUE`. In the interest of keeping analyses as close to the original study, we used the `t.test` default where `var.equal = FALSE`, which enables Welch's correction that does not assume equal variance across groups.
+To assess whether the intervention was effective, we computed positive affect scores for each person by averaging across its 5 indicators and compared these mean scores across conditions. We set $\alpha = .05$ and use the `t.test` function in R. The original pre-registered method for calculating our effect size involved computing a Cohen's *d* and manually computing and applying Hedges' $J(x)$ correction factor. However, to better match the original study's analyses, we used the `effsize` package which has a built-in Hedges correction option. Additionally, pre-registered code called the `t.test` function and passed `var.equal = TRUE`. In the interest of keeping analyses as close to the original study, we used the `t.test` default where `var.equal = FALSE`, which enables Welch's correction that does not assume equal variance across groups.
 
 ### Exploratory Analysis 1: *t*-Test Comparing Positive Affect Across Conditions While Excluding Speeders
 
@@ -218,19 +220,19 @@ In addition to the intent-to-treat analysis, we calculated the *t*-test while ex
 
 All structural equation models were estimated using `lavaan`, an R package (version 0.7-3 release) which is a free and popular R package to estimate structural equation models and perform latent variable analyses @rosseel2012. For this exploratory analysis, we will estimate the direct and indirect effects that condition has on positive affect through state loneliness and state gratitude while covarying pretest mood (see Figure 1). State gratitude, state loneliness, and positive affect will all be estimated as latent variables measured through their respective indicators. Pretest mood (which is measured with a single item) and condition will be entered as observed variables.
 
-Missing data was handled with Full Information Maximum Likelihood (FIML), which handles missing data better than list-wise deletion or data imputation. Our pre-registration specified that we would use maximum likelihood estimation with robust standard errors (MLR); however, we discovered that MLR was incompatible with bootstrapped standard errors as MLR already uses a sandwich estimator for computing standard errors. We decided to retain maximum likelihood (ML) estimation and use bootstrapped standard errors instead, which imposes less distributional assumptions by creating an empirical sampling distribution of the parameter estimates through random resamples drawn with replacement from our data. All structural equation models were estimated as an intent-to-treat without exclusions.
+Missing data was handled with Full Information Maximum Likelihood (FIML), which handles missing data better than list-wise deletion or data imputation. Our pre-registration specified that we would use maximum likelihood estimation with robust standard errors (MLR); however, we discovered that MLR was incompatible with bootstrapped standard errors as MLR already uses a sandwich estimator for computing standard errors. We decided to retain maximum likelihood (ML) estimation and use bootstrapped standard errors instead, which imposes less distributional assumptions by creating an empirical sampling distribution of the parameter estimates through random resamples drawn with replacement from our data. Bootstrapped standard errors also handle indirect effect confidence intervals better than MLR, which assumes symmetric confidence intervals using the delta method. All structural equation models were estimated as an intent-to-treat without exclusions.
 
 The model was estimated in two steps:
 
-1.  We estimated the total effect of condition on state positive affect when controlling for pre-test mood (i.e., a multiple causes, multiple indicators model \[MIMIC\] model).
-2.  To estimate the indirect and effects, we entered state gratitude and state loneliness as parallel mediators for the effect of condition on positive affect (see Figure 1).
+1.  We estimated the total effect of condition on state positive affect when controlling for pretest mood (i.e., a multiple causes, multiple indicators model \[MIMIC\] model).
+2.  To estimate the indirect and effects, we entered state gratitude and state loneliness as parallel mediators for the effect of condition on positive affect.
 
 # Results
 
 ## Key Confirmatory Test: *t*-Test Comparing Positive Affect Across Conditions
 
 ```{r}
-#| include: false
+#| include: true
 #| label: Confirmatory_Test_HedgesG
 ConfirmatoryTest <- t.test(
     PositiveAffect_AveragedScore ~ Condition,
@@ -250,12 +252,12 @@ CTHG95_LOWER    <- round(CTHedgesG$conf.int['lower'], 2)
 CTHG95_UPPER    <- round(CTHedgesG$conf.int['upper'], 2)
 ```
 
-A *t*-test was computed to assess the difference in mean positive affect scores across condition. Mean positive affect scores did not differ by condition, $t$(`{r} CTdegfr`) = `{r} CTTestStatistic`, $p =$ `{r} CTPValue`, $g =$ `{r} CTHG` (95% CI \[`{r} CTHG95_LOWER`%, `{r} CTHG95_UPPER`%\]; see Figure 2).
+A *t*-test was computed to assess the difference in mean positive affect scores across condition. Mean positive affect scores did not differ by condition, $t$(`{r} CTdegfr`) = `{r} CTTestStatistic`, $p =$ `{r} CTPValue`, $g =$ `{r} CTHG` (95% CI \[`{r} CTHG95_LOWER`, `{r} CTHG95_UPPER`\]; see Figure 2).
 
 ## Exploratory Analysis 1: *t*-Test Comparing Positive Affect Across Conditions While Excluding Speeders
 
 ```{r}
-#| include: false
+#| include: true
 #| label: HedgesG_ExcludeSpeeders
 CutoffTime <- median(ProcessedData$TotalMinutesInStudy) - 2*sd(ProcessedData$TotalMinutesInStudy)
 TimeFilteredData <- ProcessedData[ProcessedData$TotalMinutesInStudy > CutoffTime, ]
@@ -285,7 +287,7 @@ A *t*-test was computed to assess the difference in mean positive affect scores 
 ## Exploratory Analysis 2: Estimating a Parallel Mediation Model Using Structural Equation Modeling
 
 ```{r}
-#| include: false
+#| include: true
 #| label: Set_SEM_Estimators
 
 # Create `lavaan::sem` Wrapper Function for Custom Global Estimation Settings
@@ -297,7 +299,9 @@ BOOTS_ML_SEM <- function(ModelSyntax, DataSource){
         estimator = 'ML',
         se        = 'bootstrap',
         bootstrap = 10000,         # Number of resamples
-        std.lv = TRUE
+        std.lv = TRUE,
+        parallel = "multicore",
+        ncpus = 6
     )
 }
 
@@ -313,12 +317,12 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
 }
 ```
 
-<!--@WARNING Sandwich Estimator is Being Used for Compute Speed for Now, use BOOTS_ML_SEM-->
+<!--@WARNING `SANDWICH_SEM` can be used to render this document quickly. Otherwise use `BOOTS_ML_SEM`. Additionally, `ncpus` may need to change depending on your device.-->
 
 ### Exploratory Analysis 2A: Multiple Causes, Multiple Indicators (MIMIC) Model
 
 ```{r}
-#| include: false
+#| include: true
 #| label: Exploratory_MIMIC_Model
 MIMICModelSyntax <-'
     # Measurement
@@ -328,20 +332,20 @@ MIMICModelSyntax <-'
     StatePositiveAffect ~ MainEffect*Condition + PretestMood
     '
 
-MIMICModel <- SANDWICH_SEM(ModelSyntax = MIMICModelSyntax, DataSource = ProcessedData)
+MIMICModel <- BOOTS_ML_SEM(ModelSyntax = MIMICModelSyntax, DataSource = ProcessedData)
 summary(MIMICModel, standardized = TRUE)
 ```
 
-<!--@WARNING: Hard-Coded Values Incoming-->
+<!--@WARNING: SEM results are hard-coded them as extracting parameter values (especially bootstrapped 95% CIs) are difficult.-->
 
 To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 3). Condition did not significantly predict differences in latent state positive affect scores[^3], $\beta = .09, p =.45$.
 
-[^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
+[^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d*, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, thereby allowing indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
 ### Exploratory Analysis 2B: Full Parallel Mediation Model
 
 ```{r}
-#| include: false
+#| include: true
 #| label: Exploratory_Parallel_Mediation
 # Define Model Syntax
 ParallelMediationModelSyntax <- '
@@ -363,24 +367,41 @@ ParallelMediationModelSyntax <- '
     StateGratitude ~~ StateLoneliness
     '
 
-ParallelMediationModel <- SANDWICH_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
+ParallelMediationModel <- BOOTS_ML_SEM(ModelSyntax = ParallelMediationModelSyntax, DataSource = ProcessedData)
 summary(ParallelMediationModel, standardized = TRUE)
 ```
 
 <!--@WARNING Hard-Coded Values for SEM Incoming-->
 
-To assess the direct and indirect effects of condition on positive affect through state gratititude and state loneliness, a parallel mediation model was constructed (see Figure 3).
+To assess the direct and indirect effects of condition on positive affect through state gratitude and state loneliness, a parallel mediation model was constructed (see Figure 4).
 
-**Indirect Effect of State Gratitude**\
-In the parallel mediation model, there was a significant indirect effect of condition on state positive affect through state gratitutude, $\beta = .15^{**}, p < .01$. Condition predicted higher levels of state gratitude ($\beta = .44^{**}, p = .001$), which goes onto predict higher state positive affect ($\beta=.34^{***}, p <.001$).
+#### Indirect Effect of State Gratitude
 
-**Indirect Effect of State Loneliness**\
-In the parallel mediation model, there was not a significant indirect effect of condition on posit.ive affect through state loneliness, $\beta = -.01, p = .88$.
+In the parallel mediation model, there was a significant indirect effect of condition on state positive affect through state gratitude, $\beta = .15^{**}, p < .01$. Condition predicted higher levels of state gratitude ($\beta = .44^{**}, p = .001$), which goes onto predict higher state positive affect ($\beta=.34^{***}, p <.001$).
 
-**Direct Effect of Condition**\
-When accounting for the indirect effects of condition through state gratititude and state loneliness, condition did not significantly predict state positive directly above and beyond the state gratitude and state loneliness pathways, $\beta=-.05, p =63$.
+#### Indirect Effect of State Loneliness
+
+In the parallel mediation model, there was not a significant indirect effect of condition on positive affect through state loneliness, $\beta = -.01, p = .88$.
+
+#### Direct Effect of Condition
+
+When accounting for the indirect effects of condition through state gratitude and state loneliness, condition did not significantly predict state positive affect, $\beta=-.05, p =63$.
 
 # Discussion
+
+The present study sought to replicate the original findings of @dang2025 and extended the original design by also measuring state loneliness and constructing latent variable models for the key variables of interest (as opposed to only using composite mean scores). State loneliness was added as an exploratory variable to test whether the gratitude letter intervention (which involves thinking about another person) improves well-being by temporarily reducing loneliness in the moment.
+
+In the original study, mean positive affect scores were higher in the gratitude letter condition than the events list condition ($g = .41, p < .001$). In the present study, we did not replicate this finding and found no significant difference in mean positive affect between the groups ($g=-.01, p=.93$). This may be attributed to a few reasons. Firstly, data collection occurred right before finals week at UC San Diego, a time which is associated with high levels of stress for students and limited free time. It is possible that the heightened levels of stress contributed additional noise and that the lack of time made students less likely to fully engage in the study. Secondly, the demographics of the present sample were quite different from United States adults. The average age of participants in this replication study was lower by 16 years. Thirdly, motivation across studies may have differed considering that participants were paid \$3.50 in the original study, whereas participants were unpaid in the present study. Lastly, it is possible that measuring state loneliness, which may cause discomfort, may have attenuated the effect of the gratitude letter on positive affect.
+
+These findings, although unexpected, may also suggest that from an applied perspective, writing gratitude letters may not be effective enough to improve students' positive affect during a time of high stress. Our intent-to-treat analysis demonstrate that simply instructing students to engage in this gratitude letter writing intervention near finals week did not improve their well-being. Considering that we found a significant indirect effect of condition on positive affect through gratitude in the parallel mediation model, it is possible that while the intervention may be working through increasing state gratitude which then subsequently predicts higher positive affect, this effect may be suppressed [@mackinnon2000] by unmeasured variables which creates an inconsistent mediation. Future studies may explore whether results shift based on when data collection occurs and whether this inconsistent mediation can be explained through other processes, including stress and sleep.
+
+Despite the limitations in terms of when data was collected, these findings still hold practical applications in terms of demonstrating that this intervention alone may be insufficient to counteract disturbances to well-being near finals week among students. In the university setting, research should test stronger interventions aimed to improve well-being during periods of high stress and test whether the strength of such interventions are dependent on when data is collected.
+
+# CRediT Author Statement
+
+**HY:** Conceptualization, Methodology, Software, Validation, Formal Analysis, Investigation, Resources, Data Curation, Writing (Original Draft, Review & Editing), Visualization, Supervision, Project Administration.
+
+**Acknowledgements:** Thank you to the teaching team for PSYC 201A Statistical Computing & Inference From Data: An Open Science Approach Experimental Psychology Methods in Fall 2026 at UC San Diego for guidance on the project (Dr. Bria Long, Haoyu Du, Jane Yang). Also thank you to my fellow classmates in the course that provided a collaborative and welcoming environment that assisted in testing the experiment website and configuring jsPsych to integrate with SONA to automatically award participation credit. Also special thank you to the open source community which creates and maintains software tools (e.g., R, Python, Quarto, jsPsych) and sophisticated statistics packages (e.g., Lavaan) that made data analysis accessible, reproducible, and possible in the present project.
 
 \newpage
 
@@ -404,6 +425,7 @@ When accounting for the indirect effects of condition through state gratititude 
 ### Figure 2
 
 \noindent \textit{Average State Positive Affect Across Conditions}
+
 ```{r}
 #| label: Graphing Confirmatory Test Figure
 SE <- function(x){
@@ -443,10 +465,9 @@ ggplot(FigureDF, aes(x=Condition, y = Mean)) +
 
 *Note:* Errors bars represent 95% CIs.
 
-
 Compare to the original graph (irrelevant conditions removed by author). The left bar represents the Events List and the right bar represents the Gratitude Letter condition:
 
-![](images/OriginalFinding.png){width=50%}
+![](images/OriginalFinding.png){width="50%"}
 
 \newpage
 
@@ -458,18 +479,17 @@ Compare to the original graph (irrelevant conditions removed by author). The lef
 
 \newpage
 
-### Figure 3
+### Figure 4
 
 \noindent \textit{Pre-Registered Parallel Mediation Model Results}
 
-![](images/Figure3ParallelMediationResults.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure. Covariances between state postiive affect and state loneliness were freely estimated but also omitted for simplicity.
+![](images/Figure3ParallelMediationResults.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure. Covariances between state positive affect and state loneliness were freely estimated but also omitted for simplicity.
 
 \newpage
 
 # Appendix A: Deviations from Pre-Registration
 
 ```{r}
-#| include: false
 #| label: PostHocPower
 AchievedPower <- pwr.t.test(
     d = .41/J250,
@@ -478,22 +498,16 @@ AchievedPower <- pwr.t.test(
     n = 230,
     power = NULL,
     alternative = "two.sided")
-AchievedPower <- round(AchievedPower$power*2, 2)
+AchievedPower <- round(AchievedPower$power, 2)
 ```
 
-- Sample Size: We originally planned to obtain 207 participants; however, we ended up collecting 230 participants. For the effect size we were looking for, we ended up with an effective power level of `{r} AchievedPower`
+- **Sample Size:** We originally planned to obtain 207 participants; however, we ended up collecting 230 participants. For the effect size we were looking for ($g=.41$), we ended up with an effective power level of `{r} AchievedPower`.
 
-- Sample Size.
+- ***t*****-Test Settings:** In the pre-registration, the *t*-test was set to assume that variances between the groups were equal. However, after examining the original code of the authors, it was discovered that their tests did not place this assumption and used Welch's correction for unequal variances. To maintain parity with the original study, *t*-tests were performed without assuming equal variances.
 
-- SEM Esimation Techniques.
+- **Structural Equation Modeling Estimation Settings:** In the pre-registered analyses, we planned on using maximum likelihood estimation with robust standard errors (MLR) and bootstrapped standard errors. However, these settings are incompatible as MLR already uses the sandwich (Huber-White) estimator for standard errors. We opted to use the bootstrapped standard errors as it seemed logical to use the method that places very few assumptions and derives an empirical sampling distribution through 10,000 brute force resamples. Additionally, bootstrapped standard errors were chosen because they seemed more intuitive than the sandwich estimator and may handle indirect effect standard errors better by avoiding the use of the delta method which assumes symmetrical confidence intervals.
 
-- Estimation of $t$-test needs variance unequal to match original study. There is a cleaner way to also do things with hedges g that I was not aware of at the time of prereg. My calculations are closer to their code now.
-
-- Differences from original study:
-
-  - Additionally, rather than immediately measuring positive affect after the intervention, I will first measure state loneliness and state gratitude. Thinking about loneliness prior to measuring state positive affect may attenuate positive affect scores; however, this was necessary for the exploratory mediation model to satisfy temporal precedence of the mediators. Furthermore, rather than having the full 20-item emotion matrix that the original researchers used, I separated the measurements into three blocks. The order of the blocks (loneliness, gratitude, and positive affect) are the same across participants; however, the order in which each individual item within the block appears is random. Lastly, participants for the original study were recruited from Prolific; however, the current study will recruit University of Califonia 9 San Diego undergraduate students to participate, which will extend the findings to a student population
-
-  - Covariance of mediators: The pre-registered model syntax for the parallel mediation model did not explicitly account for the covariances of state loneliness and state gratitude. Because we had no a prioi reason to assume that state gratitude and state loneliness were uncorrelated, we explicitly estimated the covariances which controls for their potential relationship.
+- **Modeling Covariances in Parallel Mediators:** For the parallel mediation model, the pre-registered model syntax did not explicitly account for the covariance between state gratitude and state loneliness. Because we had no a priori reason to assume that state gratitude and state loneliness were uncorrelated, we explicitly estimated their covariance which controls for their potential relationship when estimating structural paths.
 
 \newpage
 
@@ -502,7 +516,6 @@ AchievedPower <- round(AchievedPower$power*2, 2)
 ## Exploratory Analysis 2A: Multiple Indicator, Multiple Causes (MIMIC) Model
 
 ```{r}
-#| echo: false
 summary(MIMICModel, standardized = TRUE)
 ```
 
@@ -511,6 +524,5 @@ summary(MIMICModel, standardized = TRUE)
 ## Exploratory Analysis 2B: Parallel Mediation Model
 
 ```{r}
-#| echo: false
 summary(ParallelMediationModel, standardized = TRUE)
 ```
