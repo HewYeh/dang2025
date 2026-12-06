@@ -338,7 +338,7 @@ summary(MIMICModel, standardized = TRUE)
 
 <!--@WARNING: SEM results are hard-coded them as extracting parameter values (especially bootstrapped 95% CIs) are difficult.-->
 
-To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 3). Condition did not significantly predict differences in latent state positive affect scores[^3], $\beta = .09, p =.45$.
+To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 3). Condition did not significantly predict differences in latent state positive affect scores[^3], $\beta = .09, p =.46$.
 
 [^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d*, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, thereby allowing indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
@@ -385,7 +385,7 @@ In the parallel mediation model, there was not a significant indirect effect of 
 
 #### Direct Effect of Condition
 
-When accounting for the indirect effects of condition through state gratitude and state loneliness, condition did not significantly predict state positive affect, $\beta=-.05, p =63$.
+When accounting for the indirect effects of condition through state gratitude and state loneliness, condition did not significantly predict state positive affect, $\beta=-.05, p =.64$.
 
 # Discussion
 
@@ -530,6 +530,7 @@ summary(ParallelMediationModel, standardized = TRUE)
 \newpage
 
 # Session Info
+
 ```{r}
 sessionInfo()
 ```
