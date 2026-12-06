@@ -35,6 +35,8 @@ In Study 1, writing a gratitude letter increased positive affect the most @dang2
 
 ```{r}
 #| include: false
+#| label: Packages-ImportData-SetSeed
+
 # Step 1: Set CRAN as Default Package Source
 options(repos = c(CRAN = "https://cloud.r-project.org"))
 
@@ -74,6 +76,7 @@ Given that $J(x) = \dfrac{\Gamma\left(\frac{x}{2}\right)}{\sqrt{\frac{x}{2}}\cdo
 
 ```{r}
 #| include: false
+#| label: APrioriSampleSizeAnalysis
 # Correction Factor
 J250 = gamma(125) / (sqrt(125) * gamma(124.5))
 
@@ -94,6 +97,7 @@ Using $d = \frac{.41}{J(250)}$, we calculated that we would need `{r} ceiling(Sa
 
 ```{r}
 #| include: false
+#| label: Participant-Descriptive-Statistics
 
 # Compute Descriptive Statistics for Age
 MinAge  <- min(ProcessedData$Age)
@@ -121,7 +125,7 @@ PercentOther                       <- round(table(ProcessedData$RacialEthnic)["o
 PercentPreferNotAnswerRacialEthnic <- round(table(ProcessedData$RacialEthnic)["I Prefer not to Answer"]     / length(ProcessedData$RacialEthnic), 2)
 ```
 
-A total of 230 participants were recruited through the UC San Diego SONA system where students in psychology, cognitive science, linguistics, and other fields can participate in research studies for course/extra credit. Data collection began in mid-November 2026 and ended by December 1, 2026. Participants ages ranged from `{r} MinAge` to `{r} MaxAge` (*M* = `{r} MeanAge`; *SD* = `{r} SDAge`). Participants were predominantly female (`{r} PercentFemale`%), male (`{r} PercentMale`%), non-binary (`{r} PercentNonBinary`%), transgender female (`{r} PercentTransgenderFemale`%), and `{r} PercentPreferNotDisclose`% preferred not to disclose. Participants predominantly self-identified as Asian (`{r} PercentAsian`%), Hispanic/Latino (`{r} PercentHispanicLatino`%), White (`{r} PercentWhite`%), Two or More Races (`{r} PercentTwoOrMoreRaces`%), Middle Eastern (`{r} PercentMiddleEastern`%), Black or African American (`{r} PercentBlackOrAfricanAmerican`%), Other (`{r} PercentOther`%), and `{r} PercentPreferNotAnswerRacialEthnic`% preferred not to answer.
+A total of 230 participants were recruited through the UC San Diego SONA system where students in psychology, cognitive science, linguistics, and other fields can participate in research studies for course/extra credit. Participants ages ranged from `{r} MinAge` to `{r} MaxAge` (*M* = `{r} MeanAge`; *SD* = `{r} SDAge`). Participants were predominantly female (`{r} PercentFemale`%), male (`{r} PercentMale`%), non-binary (`{r} PercentNonBinary`%), transgender female (`{r} PercentTransgenderFemale`%), and `{r} PercentPreferNotDisclose`% preferred not to disclose. Participants predominantly self-identified as Asian (`{r} PercentAsian`%), Hispanic/Latino (`{r} PercentHispanicLatino`%), White (`{r} PercentWhite`%), Two or More Races (`{r} PercentTwoOrMoreRaces`%), Middle Eastern (`{r} PercentMiddleEastern`%), Black or African American (`{r} PercentBlackOrAfricanAmerican`%), Other (`{r} PercentOther`%), and `{r} PercentPreferNotAnswerRacialEthnic`% preferred not to answer.
 
 ## Ethics
 
@@ -131,7 +135,7 @@ All of the present research was approved by the Institutional Review Board at UC
 
 #### ***Demographics***
 
-Participants were asked to indicate their age, gender identity, and ethnoracial identity.
+Participants were asked to indicate their age, gender identity, and racial identity.
 
 #### ***Mood***
 
@@ -153,27 +157,29 @@ On a scale from (1) *Strongly Disagree* to (7) *Strongly Agree*, participants ra
 
 ## Procedure
 
-After reading an informed consent form, consenting participants are welcomed into the study. They first fill out demographic information about their age, gender identity, and racial identity. Proceeding after that, participants answer a 1-item mood question and then are randomized to participate in either the events list or gratitude letter condition. Directly after, participants are asked to respond to questions that assessed state loneliness, state gratitude, and state positive affect. Each construct is measured in its own block; however, within each block, the order of the items are randomized. Participants then pass an AI Captcha. Lastly, participants will be thanked for their participation in the study and are debriefed on the study's aims and we inform participants about the study design and what prior literature inspired this study. At the completion of the study, the experiment website will redirect students to Sona, where participants are automatically awarded research credits[^3] that can be used to fulfill course research participation requirements or confer extra credit in their courses.
+Participants were recruited from UC San Diego' SONA system that would route them to an online survey experiment written using jsPsych [@deleeuw2023]. After reading and providing informed consent, participants were welcomed into the study and filled out demographic information about their age, gender identity, and racial identity. After, participants answered a pretest mood question. Participants were then randomly assigned to either the events list (active control) or experimental letter condition.
 
-[^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
+The prompts that were used for these conditions mirror the @dang2025 study and have been used previously in the literature.
 
-In the interest of replication, I will use the same instructions that were provided in the original study for the conditions (Cunha et al., 2019; Dang et al., 2025; Emmons & McCullough, 2003; Walsh et al., 2022). After participants are randomly assigned to a condition, they will see either of the following directions:
+#### ***Gratitude Letter Prompt***
 
-**Gratitude Letter (Walsh et al., 2022):** "In our daily lives, we often thank people for both large and small things. However, it can sometimes be difficult to make time to express our gratitude more deeply. Today, we want you to write a letter of gratitude to someone who has done something for which you are extremely grateful. Please do not share your letter with this person or anyone else.
+> "In our daily lives, we often thank people for both large and small things. However, it can sometimes be difficult to make time to express our gratitude more deeply. Today, we want you to write a letter of gratitude to someone who has done something for which you are extremely grateful. Please do not share your letter with this person or anyone else.
+>
+> Think of the people – partners, parents, siblings, relatives, friends, neighbors, mentors, and so on – who have been especially generous and thoughtful towards you. For example, you may feel grateful to a parent who has always been there for you, or to a friend who helped you through a hard time.
+>
+> Now we would like you to pick ONE person who helped you, and write a letter of gratitude to them. However, this letter is really for you to express your thoughts—it is not to convey your gratitude directly to the other person. In fact, we do not want you to share your letter with anyone at all. You will type this letter out on the text box provided.
+>
+> To give you some ideas of what to write, you could describe the kind act(s) this person did for you and how the kind act(s) affected your life. You could also describe what you are doing now and how you often remember their efforts." [@walsh2022]
 
-Think of the people – partners, parents, siblings, relatives, friends, neighbors, mentors, and so on – who have been especially generous and thoughtful towards you. For example, you may feel grateful to a parent who has always been there for you, or to a friend who helped you through a hard time.
+#### ***Events List***
 
-Now we would like you to pick ONE person who helped you, and write a letter of gratitude to them. However, this letter is really for you to express your thoughts—it is not to convey your gratitude directly to the other person. In fact, we do not want you to share your letter with anyone at all. You will type this letter out on the text box provided.
+> "In life, there are events, both large and small, that end up affecting us. Think back over the past day and write down five events that somehow affected you" [@cunha2019].
 
-To give you some ideas of what to write, you could describe the kind act(s) this person did for you and how the kind act(s) affected your life. You could also describe what you are doing now and how you often remember their efforts."
+To maintain parity with the original study, across both conditions, participants were also told:
 
-**Control Group: Events List (Cunha et al. 2019):** "In life, there are events, both large and small, that end up affecting us. Think back over the past day and write down five events that somehow affected you."
+> "As you write, don’t worry about perfect grammar and spelling, and remember that anything you write will remain strictly confidential. Should an experimenter read this entry in the future, it will be identifiable only by a participant number and not by your name" [@dang2025].
 
-Participants will also be told the following instructions from the original study (Dang et al., 2025):
-
-\begin{quote}
-As you write, don’t worry about perfect grammar and spelling, and remember that anything you write will remain strictly confidential. Should an experimenter read this entry in the future, it will be identifiable only by a participant number and not by your name.
-\end{quote}
+Directly after the intervention, participants are asked to respond to Likert scales in the form of an emotion matrix. Three blocks measured state loneliness, state gratitude, and state positive affect separately. The order of the items within each block were randomized; however, the order of the blocks were kept the same to satisfy temporal precedence of the mediators. Finally participants are asked to pass an AI Captcha that uses invisible text, are thanked for their participation in the study, and are debriefed on the study's goals, design, and the literature that inspired this study. Upon completion, the jsPsych experiment website will redirect students to SONA, where participants are awarded research credits for their participation that can be used to fulfill course requirements or confer extra credit. Participants that did not finish the study also received SONA credits. Data collection began in mid-November 2026 and ended by December 1, 2026.
 
 ## Pre-Registration and Data and Code Availability
 
@@ -218,6 +224,7 @@ The model was estimated in two steps:
 
 ```{r}
 #| include: false
+#| label: Confirmatory_Test_HedgesG
 ConfirmatoryTest <- t.test(
     PositiveAffect_AveragedScore ~ Condition,
     data = ProcessedData,
@@ -242,6 +249,7 @@ A *t*-test was computed to assess the difference in mean positive affect scores 
 
 ```{r}
 #| include: false
+#| label: HedgesG_ExcludeSpeeders
 CutoffTime <- median(ProcessedData$TotalMinutesInStudy) - 2*sd(ProcessedData$TotalMinutesInStudy)
 TimeFilteredData <- ProcessedData[ProcessedData$TotalMinutesInStudy > CutoffTime, ]
 
@@ -271,6 +279,7 @@ A *t*-test was computed to assess the difference in mean positive affect scores 
 
 ```{r}
 #| include: false
+#| label: Set_SEM_Estimators
 
 # Create `lavaan::sem` Wrapper Function for Custom Global Estimation Settings
 BOOTS_ML_SEM <- function(ModelSyntax, DataSource){
@@ -303,6 +312,7 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
 
 ```{r}
 #| include: false
+#| label: Exploratory_MIMIC_Model
 MIMICModelSyntax <-'
     # Measurement
     StatePositiveAffect =~ Happy + Joyful + Pleased + Content + Satisfied
@@ -317,14 +327,15 @@ summary(MIMICModel, standardized = TRUE)
 
 <!--@WARNING: Hard-Coded Values Incoming-->
 
-To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 2). Condition did not significantly predict differences in latent state positive affect scores[^4], $\beta = .09, p =.45$.
+To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 2). Condition did not significantly predict differences in latent state positive affect scores[^3], $\beta = .09, p =.45$.
 
-[^4]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
+[^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
 ### Exploratory Analysis 2B: Full Parallel Mediation Model
 
 ```{r}
 #| include: false
+#| label: Exploratory_Parallel_Mediation
 # Define Model Syntax
 ParallelMediationModelSyntax <- '
     # Measurement
@@ -400,6 +411,8 @@ When accounting for the indirect effects of condition through state gratititude 
 # Appendix A: Deviations from Pre-Registration
 
 ```{r}
+#| include: false
+#| label: PostHocPower
 AchievedPower <- pwr.t.test(
     d = .41/J250,
     sig.level = .05,
