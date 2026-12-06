@@ -57,7 +57,7 @@ ProcessedData <- read.csv(file = here('data/ProcessedData.csv'))
 # Data was processed offline to protect participant prviacy. However, the .ipynb notebook used for data cleaning is accesible in the repository for this report.
 
 # Step 4: Set Seed for Bootstrapped Estimates
-set.seed(0xCAFE)
+set.seed(0xDECAF)
 ```
 
 # Method
