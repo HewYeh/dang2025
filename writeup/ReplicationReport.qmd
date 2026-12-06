@@ -526,3 +526,10 @@ summary(MIMICModel, standardized = TRUE)
 ```{r}
 summary(ParallelMediationModel, standardized = TRUE)
 ```
+
+\newpage
+
+# Session Info
+```{r}
+sessionInfo()
+```
