@@ -1,8 +1,11 @@
 ---
-title: "Chat, is this real?: Replicating a Gratitude Letter Experiment in a Sample of College Students"
-subtitle: "A Partial Replication and Extension of _The Efficacy of Seven Gratitude Interventions for Promoting Subjective Well-Being_ by Dang et al. (2025, Journal of Positive Psychology)"
+title: "Is This Real? Replicating a Gratitude Letter Experiment in a Sample of College Students"
+subtitle: 'A Replication and Extension of Dang et al. (2025) _The Efficacy of Seven Gratitude Interventions for Promoting Subjective Well-Being_ (Published in the _Journal of Positive Psychology_)'
 author: "Hew Yeh (mayeh@ucsd.edu)"
-date: "`r format(Sys.time(), '%B %d, %Y')`"
+ 
+date: today
+date-format: "MMMM D, YYYY"
+
 format:
   pdf:
     toc: true
@@ -27,9 +30,11 @@ In Study 1, writing a gratitude letter increased positive affect the most @dang2
 
 #### Divergences From the Original Study
 
-- **Sample:** While the original study tested United States adults through Prolific, the present replication study tested this effect in an undergraduate student sample to increase the generalizability of the effect for college students. If the key effect replicates, we will have identified an effective, accessible, and free intervention that students can practice to improve their well-being.
+- **Sample:** While the original study tested United States adults through Prolific, the present replication study tested this effect in an undergraduate student sample to increase the generalizability of the effect for college students. If the key effect replicates, we will have identified an effective, accessible, and free intervention that students can practice to improve their well-being. The original study collected $N=252$ that were divided into $n = 126$ for both groups. The present study collected $N=230$ with the Events List having $n=109$ and the Gratitude Letter condition having $n=121$.
 
 - **Experimental Design:** This replication will reduce the number of conditions and focus on the Gratitude Letter intervention and the Events List active control.
+
+- **Additional Measures:** Additional measures of pretest mood and state loneliness were added. Additionally, the outcomes were measured differently with state loneliness being measured before state gratitude and state positive affect.
 
 - **Extensions:** An additional measure of pre-test mood and a post-test state loneliness scale was added. In terms of statistical analysis, beyond the confirmatory *t*-test, we pre-registered structural equation models that will control for baseline mood and estimate the effect of condition on positive affect that is potentially mediated through differences in state gratitude and state loneliness.
 
@@ -42,12 +47,14 @@ options(repos = c(CRAN = "https://cloud.r-project.org"))
 
 # Step 2: Install Relevant Session Packages
 # install.packages("effsize")
+install.packages("ggplot2")
 # install.packages("here")
 # install.packages("lavaan")
 # install.packages("pwr")
 
 # Step 3: Attach Packages to Current Session
 library(effsize)
+library(ggplot2)
 library(here)
 library(lavaan)
 library(pwr)
@@ -61,37 +68,6 @@ set.seed(0xDECAF)
 ```
 
 # Method
-
-## Sample Size Calculation
-
-Given the original effect size of *g* = .41, a power analysis was performed to see how many participants were needed to achieve 80% power using the `pwr` package. `pwr.t.test` accepts Cohen's *d* values; however, the original authors reported a Hedges' *g*. Hedges' $g$ can be thought of as a bias-corrected form of Cohen's $d$ because Cohen's $d$ is upwardly biased, especially in small samples [@hedges2026; @liu2024]. With larger samples, the difference between Hedges' $g$ and Cohen's $d$ becomes minimal as the $J(x)$ correction approaches 1 with large $n$ [@hedges1981, pp. 112–115][^1].
-
-[^1]: $J(x)$ is denoted as $c(m)$ in @hedges1981.
-
-Because $g$ is the product of $J(x)\cdot d$, we can divide Hedges' $g$ by the $J(x)$ correction factor to recover Cohen's $d = \frac{g}{J(x)}$ , where $x=n_1+n_2-2$ for the correction factor $J(x)$. In @dang2025 Study 1, both the Events List and Gratitude Letter conditions had exactly $n_1=n_2=126$ participants, therefore $x = 126+126-2=250$.
-
-In our specific case, $g=.41$ and $x=250$, therefore $d = \frac{.41}{J(250)}$.
-
-Given that $J(x) = \dfrac{\Gamma\left(\frac{x}{2}\right)}{\sqrt{\frac{x}{2}}\cdot\Gamma\left(\frac{x-1}{2}\right)}$, then $J(250) = \dfrac{\Gamma\left(\frac{250}{2}\right)}{\sqrt{\frac{250}{2}}\cdot\Gamma\left(\frac{250-1}{2}\right)} = \dfrac{\Gamma(125)}{\sqrt{125}\cdot\Gamma(124.5)}$.
-
-```{r}
-#| include: false
-#| label: APrioriSampleSizeAnalysis
-# Correction Factor
-J250 = gamma(125) / (sqrt(125) * gamma(124.5))
-
-PowerResults <- pwr.t.test(
-    d = .41/J250,
-    sig.level = .05,
-    power = .80,
-    type = "two.sample", 
-    alternative = "two.sided")
-
-# The n is the number in each group. Multiply by 2 for the total number of participants to aim for.
-SampleSize <- 2*PowerResults$n
-```
-
-Using $d = \frac{.41}{J(250)}$, we calculated that we would need `{r} ceiling(SampleSize)` participants in total for our two-tailed $t$-test at $\alpha = .05$ and $1-\beta = .80$.
 
 ## Participants
 
@@ -183,13 +159,44 @@ Directly after the intervention, participants are asked to respond to Likert sca
 
 ## Pre-Registration and Data and Code Availability
 
-Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code is available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and adressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>.
+Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code is available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and adressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>. The study's experiment website can be accessed at: <https://hewyeh.github.io/dang2025/>
 
 ## Statistical Analysis Plan
 
 ### Statistical Software
 
 All analyses used the R programming language [@RCoreTeam]. Data cleaning was performed in Python using the `Pandas` package.
+
+## Sample Size Calculation
+
+Given the original effect size of *g* = .41, a power analysis was performed to see how many participants were needed to achieve 80% power using the `pwr` package. `pwr.t.test` accepts Cohen's *d* values; however, the original authors reported a Hedges' *g*. Hedges' $g$ can be thought of as a bias-corrected form of Cohen's $d$ because Cohen's $d$ is upwardly biased, especially in small samples [@hedges2026; @liu2024]. With larger samples, the difference between Hedges' $g$ and Cohen's $d$ becomes minimal as the $J(x)$ correction approaches 1 with large $n$ [@hedges1981, pp. 112–115][^1].
+
+[^1]: $J(x)$ is denoted as $c(m)$ in @hedges1981.
+
+Because $g$ is the product of $J(x)\cdot d$, we can divide Hedges' $g$ by the $J(x)$ correction factor to recover Cohen's $d = \frac{g}{J(x)}$ , where $x=n_1+n_2-2$ for the correction factor $J(x)$. In @dang2025 Study 1, both the Events List and Gratitude Letter conditions had exactly $n_1=n_2=126$ participants, therefore $x = 126+126-2=250$.
+
+In our specific case, $g=.41$ and $x=250$, therefore $d = \frac{.41}{J(250)}$.
+
+Given that $J(x) = \dfrac{\Gamma\left(\frac{x}{2}\right)}{\sqrt{\frac{x}{2}}\cdot\Gamma\left(\frac{x-1}{2}\right)}$, then $J(250) = \dfrac{\Gamma\left(\frac{250}{2}\right)}{\sqrt{\frac{250}{2}}\cdot\Gamma\left(\frac{250-1}{2}\right)} = \dfrac{\Gamma(125)}{\sqrt{125}\cdot\Gamma(124.5)}$.
+
+```{r}
+#| include: false
+#| label: APrioriSampleSizeAnalysis
+# Correction Factor
+J250 = gamma(125) / (sqrt(125) * gamma(124.5))
+
+PowerResults <- pwr.t.test(
+    d = .41/J250,
+    sig.level = .05,
+    power = .80,
+    type = "two.sample", 
+    alternative = "two.sided")
+
+# The n is the number in each group. Multiply by 2 for the total number of participants to aim for.
+SampleSize <- 2*PowerResults$n
+```
+
+Using $d = \frac{.41}{J(250)}$, we calculated that we would need `{r} ceiling(SampleSize)` participants in total for our two-tailed $t$-test at $\alpha = .05$ and $1-\beta = .80$.
 
 ### Data Cleaning
 
@@ -199,7 +206,7 @@ All data and code are publically available. To protect participant privacy, we r
 
 In the original study, no participants were excluded @dang2025. Similarly, this study sought to measure the generalizable real-world impact of the intervention, acknowledging that attrition and non-compliance are inseparable downstream effects of the intervention. Since this study is meant to inform us about how this intervention can help real student populations, the intent-to-treat analysis [@ahn2023] is preferable. Intent-to-treat analyses should reflect the population of interest. In this case, our population of interest were college students. Therefore, suspected responses from large-language models and other bots were removed as retaining them would be of no practical interest. Invisible text prompt injection was used in an AI Captcha trial in an attempt to catch bot responses. If a participant responded to the prompt, their data would be row wise deleted.
 
-### Confirmatory Test: *t*-Test Comparing Positive Affect Across Conditions
+### Key Confirmatory Test: *t*-Test Comparing Positive Affect Across Conditions
 
 To assess whether the intervention was effective, we computed positive affect scores for each person by averaging across its 5 indicators and compared these mean scores across conditions. We set $\alpha = .05$ and use the `t.test` function in R. The original pre-registered method for calculating our effect size involved computing a Cohen's *d* and manually computing and applying Hedges' $J(x)$ correction factor. However, to better match the original study's analyses, we used the `effsize` package which has a built-in Hedges correction option, Additionally, pre-registered code called the `t.test` function and passed `var.equal = TRUE`. In the interest of keeping analyses as close to the original study, we used the `t.test` default where `var.equal = FALSE`, which enables Welch's correction that does not assume equal variance across groups.
 
@@ -216,11 +223,11 @@ Missing data was handled with Full Information Maximum Likelihood (FIML), which 
 The model was estimated in two steps:
 
 1.  We estimated the total effect of condition on state positive affect when controlling for pre-test mood (i.e., a multiple causes, multiple indicators model \[MIMIC\] model).
-2.  To estimate the indirect and effects, we entered state gratitude and state loneliness as parallel mediators for the effect of condition on positive affect.
+2.  To estimate the indirect and effects, we entered state gratitude and state loneliness as parallel mediators for the effect of condition on positive affect (see Figure 1).
 
 # Results
 
-## Confirmatory Test
+## Key Confirmatory Test: *t*-Test Comparing Positive Affect Across Conditions
 
 ```{r}
 #| include: false
@@ -243,9 +250,9 @@ CTHG95_LOWER    <- round(CTHedgesG$conf.int['lower'], 2)
 CTHG95_UPPER    <- round(CTHedgesG$conf.int['upper'], 2)
 ```
 
-A *t*-test was computed to assess the difference in mean positive affect scores across condition. Mean positive affect scores did not differ by condition, $t$(`{r} CTdegfr`) = `{r} CTTestStatistic`, $p =$ `{r} CTPValue`, $g =$ `{r} CTHG` (95% CI \[`{r} CTHG95_LOWER`%, `{r} CTHG95_UPPER`%\])
+A *t*-test was computed to assess the difference in mean positive affect scores across condition. Mean positive affect scores did not differ by condition, $t$(`{r} CTdegfr`) = `{r} CTTestStatistic`, $p =$ `{r} CTPValue`, $g =$ `{r} CTHG` (95% CI \[`{r} CTHG95_LOWER`%, `{r} CTHG95_UPPER`%\]; see Figure 2).
 
-## Exploratory Analysis 1
+## Exploratory Analysis 1: *t*-Test Comparing Positive Affect Across Conditions While Excluding Speeders
 
 ```{r}
 #| include: false
@@ -275,7 +282,7 @@ TFHG95_UPPER    <- round(CTHedgesG$conf.int['upper'], 2)
 
 A *t*-test was computed to assess the difference in mean positive affect scores across condition after removing participants who spent a total time in the study less than that of two standard deviations below the median time spent. Because that cutoff value is actually `{r} round(CutoffTime, 2)` minutes, no one was excluded. Just like in the confirmatory test, positive affect scores did not differ by condition, $t$(`{r} TFdegfr`) = `{r} TFTestStatistic`, p = `{r} TFPValue`, $g =$ `{r} TFHG` (95% CI\[`{r} TFHG95_LOWER`%, `{r} TFHG95_UPPER`\])
 
-## Exploratory Analysis 2
+## Exploratory Analysis 2: Estimating a Parallel Mediation Model Using Structural Equation Modeling
 
 ```{r}
 #| include: false
@@ -308,7 +315,7 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
 
 <!--@WARNING Sandwich Estimator is Being Used for Compute Speed for Now, use BOOTS_ML_SEM-->
 
-### Exploratory Analysis 2A: MIMIC Model
+### Exploratory Analysis 2A: Multiple Causes, Multiple Indicators (MIMIC) Model
 
 ```{r}
 #| include: false
@@ -327,7 +334,7 @@ summary(MIMICModel, standardized = TRUE)
 
 <!--@WARNING: Hard-Coded Values Incoming-->
 
-To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 2). Condition did not significantly predict differences in latent state positive affect scores[^3], $\beta = .09, p =.45$.
+To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 3). Condition did not significantly predict differences in latent state positive affect scores[^3], $\beta = .09, p =.45$.
 
 [^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
@@ -392,7 +399,58 @@ When accounting for the indirect effects of condition through state gratititude 
 
 ![](images/Figure1ProposedSEM.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
 
+\newpage
+
 ### Figure 2
+
+\noindent \textit{Average State Positive Affect Across Conditions}
+```{r}
+#| label: Graphing Confirmatory Test Figure
+SE <- function(x){
+    sd(x)/sqrt(length(x))
+}
+
+# Means and Standard Errors of Conditions
+# Means
+MEAN_PA_CONTROL <- mean(ProcessedData[ProcessedData$Condition == 0,'PositiveAffect_AveragedScore'])
+MEAN_PA_GRAT <- mean(ProcessedData[ProcessedData$Condition == 1,'PositiveAffect_AveragedScore'])
+
+# Standard Errors
+SE_PA_CONTROL <- SE(ProcessedData[ProcessedData$Condition == 0,'PositiveAffect_AveragedScore'])
+SE_PA_GRAT <- SE(ProcessedData[ProcessedData$Condition == 1,'PositiveAffect_AveragedScore'])
+
+FigureDF <-data.frame(
+    Condition = c('Events List', 'Gratitude Letter'),
+    Mean = c(MEAN_PA_CONTROL, MEAN_PA_GRAT),
+    SE = c(SE_PA_CONTROL, SE_PA_GRAT),
+    n  = c(109, 121)
+)
+
+FigureDF$CI95 <-qt(0.975, df = FigureDF$n - 1)*FigureDF$SE
+
+ggplot(FigureDF, aes(x=Condition, y = Mean)) +
+    geom_col(fill = 'coral1', width = .5) +
+    geom_errorbar(aes(ymin = Mean - CI95, ymax = Mean + CI95), width = 0.1) +
+    labs(x = "Condition", y = "Average Positive Affect Score") +
+    theme_minimal() +
+    theme(
+        panel.grid.minor = element_blank(),
+        panel.grid.major = element_blank(),
+        axis.line.x = element_line(color = "black", linewidth = 1),
+        axis.line.y = element_line(color = "black", linewidth = 1)
+    )
+```
+
+*Note:* Errors bars represent 95% CIs.
+
+
+Compare to the original graph (irrelevant conditions removed by author). The left bar represents the Events List and the right bar represents the Gratitude Letter condition:
+
+![](images/OriginalFinding.png){width=50%}
+
+\newpage
+
+### Figure 3
 
 \noindent \textit{Pre-Registered Multiple Indicators, Multiple Causes (MIMIC) Model Results}
 
