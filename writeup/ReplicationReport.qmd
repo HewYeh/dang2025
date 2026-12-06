@@ -129,6 +129,52 @@ All of the present research was approved by the Institutional Review Board at UC
 
 ## Measures
 
+#### ***Demographics***
+
+Participants were asked to indicate their age, gender identity, and ethnoracial identity.
+
+#### ***Mood***
+
+On a scale from (1) *Very Bad* to (7) *Very Good*, participants responsded to a 1-item question "How are you feeling right now?" This is a measure that was not present in the original study. However, this allows us to control for baseline mood without measuring people's positive affect scores in the same way twice.
+
+#### ***State Loneliness***
+
+On a scale from (1) *Not at All* to (7) *Very Much*, participants indicated their agreement with the following questions: "How lonely are you feeling? Compared to other people, how lonely do you think you are? To what extent do you feel lonely right now?" This state measure of loneliness was originally used by [@choi2016] as an adapted version of a measure used by @shaver1985 and demonstrated good internal consistency in the @choi2016 study (Cronbach's $\alpha=.92$).
+
+#### ***State Gratitude***
+
+On a scale from (1) *Strongly Disagree* to (7) *Strongly Agree*, participants rated how much they agreed with three adjectives: "grateful," "appreciative," and "thankful". The order of these items were randomized. This scale also demonstrated good internal consistency in the original study, McDonald's $\omega$ = .93 [@dang2025].[^2]
+
+[^2]: McDonald's Omega describes the proportion of variance in the indicators that is explained by a general latent factor compared to the overall amount of variance in the indicators. The highest score is 1. $\omega = \dfrac{\left(\sum_{i=1} ^k\lambda_i\right)^2}{\left(\sum_{i=1}^k\lambda_{i}\right)^2+\sum_{i=1}^k\psi_i}$, where $\psi_i:=1-\lambda_i^2$.
+
+#### ***State Positive Affect***
+
+On a scale from (1) *Strongly Disagree* to (7) *Strongly Agree*, participants rated how much they agreed with five adjectives presented in random order: "happy," "joyful," "pleased," "content," and "satisfied." The original study demonstrated high internal consistency for this measure (McDonald's $\omega$ = .95). Positive affect was chosen as one dimension of subjective well-being to measure; however, theoretically speaking, negative affect and overall life satisfaction are other key components to subjective well-being [@diener2001].
+
+## Procedure
+
+After reading an informed consent form, consenting participants are welcomed into the study. They first fill out demographic information about their age, gender identity, and racial identity. Proceeding after that, participants answer a 1-item mood question and then are randomized to participate in either the events list or gratitude letter condition. Directly after, participants are asked to respond to questions that assessed state loneliness, state gratitude, and state positive affect. Each construct is measured in its own block; however, within each block, the order of the items are randomized. Participants then pass an AI Captcha. Lastly, participants will be thanked for their participation in the study and are debriefed on the study's aims and we inform participants about the study design and what prior literature inspired this study. At the completion of the study, the experiment website will redirect students to Sona, where participants are automatically awarded research credits[^3] that can be used to fulfill course research participation requirements or confer extra credit in their courses.
+
+[^3]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
+
+In the interest of replication, I will use the same instructions that were provided in the original study for the conditions (Cunha et al., 2019; Dang et al., 2025; Emmons & McCullough, 2003; Walsh et al., 2022). After participants are randomly assigned to a condition, they will see either of the following directions:
+
+**Gratitude Letter (Walsh et al., 2022):** "In our daily lives, we often thank people for both large and small things. However, it can sometimes be difficult to make time to express our gratitude more deeply. Today, we want you to write a letter of gratitude to someone who has done something for which you are extremely grateful. Please do not share your letter with this person or anyone else.
+
+Think of the people – partners, parents, siblings, relatives, friends, neighbors, mentors, and so on – who have been especially generous and thoughtful towards you. For example, you may feel grateful to a parent who has always been there for you, or to a friend who helped you through a hard time.
+
+Now we would like you to pick ONE person who helped you, and write a letter of gratitude to them. However, this letter is really for you to express your thoughts—it is not to convey your gratitude directly to the other person. In fact, we do not want you to share your letter with anyone at all. You will type this letter out on the text box provided.
+
+To give you some ideas of what to write, you could describe the kind act(s) this person did for you and how the kind act(s) affected your life. You could also describe what you are doing now and how you often remember their efforts."
+
+**Control Group: Events List (Cunha et al. 2019):** "In life, there are events, both large and small, that end up affecting us. Think back over the past day and write down five events that somehow affected you."
+
+Participants will also be told the following instructions from the original study (Dang et al., 2025):
+
+\begin{quote}
+As you write, don’t worry about perfect grammar and spelling, and remember that anything you write will remain strictly confidential. Should an experimenter read this entry in the future, it will be identifiable only by a participant number and not by your name.
+\end{quote}
+
 ## Pre-Registration and Data and Code Availability
 
 Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code is available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and adressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>.
@@ -271,9 +317,9 @@ summary(MIMICModel, standardized = TRUE)
 
 <!--@WARNING: Hard-Coded Values Incoming-->
 
-To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 2). Condition did not significantly predict differences in latent state positive affect scores[^2], $\beta = .09, p =.45$.
+To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 2). Condition did not significantly predict differences in latent state positive affect scores[^4], $\beta = .09, p =.45$.
 
-[^2]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
+[^4]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
 ### Exploratory Analysis 2B: Full Parallel Mediation Model
 
@@ -341,7 +387,7 @@ When accounting for the indirect effects of condition through state gratititude 
 
 ![](images/Figure2MIMICModel.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
 
-\newpage 
+\newpage
 
 ### Figure 3
 
@@ -381,6 +427,7 @@ AchievedPower <- round(AchievedPower$power*2, 2)
 \newpage
 
 # Appendix B: Structural Equation Model Parameter Estimates
+
 ## Exploratory Analysis 2A: Multiple Indicator, Multiple Causes (MIMIC) Model
 
 ```{r}
