@@ -159,7 +159,7 @@ Directly after the intervention, participants were asked to respond to likert sc
 
 ## Pre-Registration and Data and Code Availability
 
-Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code is available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and addressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in the final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>. The study's experiment website can be accessed at: <https://hewyeh.github.io/dang2025/>.
+Data collection procedures, jsPsych code for data collection, and statistical analysis plans were pre-registered and can be accessed at <https://doi.org/10.5281/zenodo.24210710>. Study data and analysis code are available at <https://github.com/HewYeh/dang2025>. All deviations from pre-registrations are collectively reported and addressed in Appendix A and throughout this report. Pilot data ($n = 4$) to test for analysis code bugs were discarded for actual use in final analyses. We did not view any data used in the final analyses prior to pre-registration. Open Science Framework pre-registration can be accessed at: <https://doi.org/10.17605/OSF.IO/VXK84>. The study's experiment website can be accessed at: <https://hewyeh.github.io/dang2025/>.
 
 ## Statistical Analysis Plan
 
@@ -202,7 +202,7 @@ Using $d = \frac{.41}{J(250)}$, we calculated that we would need `{r} ceiling(Sa
 
 ### Data Cleaning
 
-To protect participant privacy, data cleaning was done offline. We removed answers from free-responses and recoded ethnoracial and gender categories. The final dataset includes a newly formed participant ID, age, gender, racial identity, experimental condition, total time spent in study, likert scale scores (1-7) used to measure mood, loneliness, gratitude, and positive affect, as well as computed global positive affect and gratitude scores (calculated using averages of their respective indicators). The code for data cleaning is available at \<<https://github.com/HewYeh/dang2025/blob/main/DataProcessing/DataProcessingScript.ipynb>\>.
+To protect participant privacy, data cleaning was done offline. We removed answers from free-responses and recoded ethnoracial and gender categories. The final dataset includes a newly formed participant ID, age, gender, racial identity, experimental condition, total time spent in study, likert scale scores (1-7) used to measure mood, loneliness, gratitude, and positive affect, as well as computed global positive affect and gratitude scores (calculated using averages of their respective indicators). The code for data cleaning is available at <https://github.com/HewYeh/dang2025/blob/main/DataProcessing/DataProcessingScript.ipynb>.
 
 ### Exclusion Criteria
 
