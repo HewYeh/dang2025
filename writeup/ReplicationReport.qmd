@@ -73,6 +73,7 @@ In our specific case, $g=.41$ and $x=250$, therefore $d = \frac{.41}{J(250)}$.
 Given that $J(x) = \dfrac{\Gamma\left(\frac{x}{2}\right)}{\sqrt{\frac{x}{2}}\cdot\Gamma\left(\frac{x-1}{2}\right)}$, then $J(250) = \dfrac{\Gamma\left(\frac{250}{2}\right)}{\sqrt{\frac{250}{2}}\cdot\Gamma\left(\frac{250-1}{2}\right)} = \dfrac{\Gamma(125)}{\sqrt{125}\cdot\Gamma(124.5)}$.
 
 ```{r}
+#| include: false
 # Correction Factor
 J250 = gamma(125) / (sqrt(125) * gamma(124.5))
 
