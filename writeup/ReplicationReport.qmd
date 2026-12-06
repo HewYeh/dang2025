@@ -87,7 +87,7 @@ PowerResults <- pwr.t.test(
 SampleSize <- 2*PowerResults$n
 ```
 
-We calculated that we would need `{r} ceiling(SampleSize)` participants in total for our two-tailed $t$-test at $\alpha = .05$ and $1-\beta = .80$.
+Using $d = \frac{.41}{J(250)}$, we calculated that we would need `{r} ceiling(SampleSize)` participants in total for our two-tailed $t$-test at $\alpha = .05$ and $1-\beta = .80$.
 
 ## Participants
 
@@ -170,6 +170,7 @@ The model was estimated in two steps:
 ## Confirmatory Test
 
 ```{r}
+#| include: false
 ConfirmatoryTest <- t.test(
     PositiveAffect_AveragedScore ~ Condition,
     data = ProcessedData,
@@ -193,6 +194,7 @@ A *t*-test was computed to assess the difference in mean positive affect scores 
 ## Exploratory Analysis 1
 
 ```{r}
+#| include: false
 CutoffTime <- median(ProcessedData$TotalMinutesInStudy) - 2*sd(ProcessedData$TotalMinutesInStudy)
 TimeFilteredData <- ProcessedData[ProcessedData$TotalMinutesInStudy > CutoffTime, ]
 
@@ -220,9 +222,10 @@ A *t*-test was computed to assess the difference in mean positive affect scores 
 
 ## Exploratory Analysis 2
 
-### Create `lavaan::sem()` Wrapper Function for Global Estimation Settings
-
 ```{r}
+#| include: false
+
+# Create `lavaan::sem` Wrapper Function for Custom Global Estimation Settings
 BOOTS_ML_SEM <- function(ModelSyntax, DataSource){
     Result <- lavaan::sem(
         model     = ModelSyntax,
@@ -230,7 +233,8 @@ BOOTS_ML_SEM <- function(ModelSyntax, DataSource){
         missing   = 'fiml',
         estimator = 'ML',
         se        = 'bootstrap',
-        bootstrap = 10000         # Number of resamples
+        bootstrap = 10000,         # Number of resamples
+        std.lv = TRUE
     )
 }
 
@@ -240,7 +244,8 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
         data      = DataSource,
         missing   = 'fiml',
         estimator = 'MLR',
-        se_def = 'monte.carlo' # Bootstrap the SEs of the user defined variables only (e.g., IndirectEffect := APath*BPath)
+        se_def = 'monte.carlo', # Bootstrap the SEs of the user defined variables only (e.g., IndirectEffect := APath*BPath)
+        std.lv = TRUE
     )
 }
 ```
@@ -250,7 +255,7 @@ SANDWICH_SEM <- function(ModelSyntax, DataSource){
 ### Exploratory Analysis 2A: MIMIC Model
 
 ```{r}
-
+#| include: false
 MIMICModelSyntax <-'
     # Measurement
     StatePositiveAffect =~ Happy + Joyful + Pleased + Content + Satisfied
@@ -265,13 +270,14 @@ summary(MIMICModel, standardized = TRUE)
 
 <!--@WARNING: Hard-Coded Values Incoming-->
 
-Condition did not significantly predict differences in latent state positive affect scores[^2], $\beta = .09, p =.45$.
+To assess whether condition predicted differences in latent positive affect scores when controlling for prestest mood, a multiple indicators, multiple causes (MIMIC) model was estimated (see Figure 2). Condition did not significantly predict differences in latent state positive affect scores[^2], $\beta = .09, p =.45$.
 
 [^2]: Standardized estimates are obtained by standardizing the latent variable while leaving the binary predictor unstandardized. This estimate reflects the standardized difference in latent positive affect scores between conditions. This is similar to a Cohen's *d* except, except with the added benefit of accounting for pretest mood. This approach uses latent positive affect scores as opposed to computed mean positive affect scores, which allows indicators to be re-weighted based on their empirically derived factor loadings in the current sample rather than assuming that all indicators should be weighed equally.
 
-### Exploratory Analysis 3: Full Parallel Mediation Model
+### Exploratory Analysis 2B: Full Parallel Mediation Model
 
 ```{r}
+#| include: false
 # Define Model Syntax
 ParallelMediationModelSyntax <- '
     # Measurement
@@ -298,15 +304,20 @@ summary(ParallelMediationModel, standardized = TRUE)
 
 <!--@WARNING Hard-Coded Values for SEM Incoming-->
 
-IE Grat $\beta = .15^{**}, p < .01$
+To assess the direct and indirect effects of condition on positive affect through state gratititude and state loneliness, a parallel mediation model was constructed (see Figure 3).
 
-IE Lonely $\beta = -.01, p = .88$
+**Indirect Effect of State Gratitude**\
+In the parallel mediation model, there was a significant indirect effect of condition on state positive affect through state gratitutude, $\beta = .15^{**}, p < .01$. Condition predicted higher levels of state gratitude ($\beta = .44^{**}, p = .001$), which goes onto predict higher state positive affect ($\beta=.34^{***}, p <.001$).
 
-Direct Effect $\beta=-.05, p =63$
+**Indirect Effect of State Loneliness**\
+In the parallel mediation model, there was not a significant indirect effect of condition on posit.ive affect through state loneliness, $\beta = -.01, p = .88$.
 
-INSERT Diagram
+**Direct Effect of Condition**\
+When accounting for the indirect effects of condition through state gratititude and state loneliness, condition did not significantly predict state positive directly above and beyond the state gratitude and state loneliness pathways, $\beta=-.05, p =63$.
 
 # Discussion
+
+\newpage
 
 # References
 
@@ -315,23 +326,27 @@ INSERT Diagram
 
 \newpage
 
-**Figure 1**
+# Figures
 
-*Pre-Registered Parallel Mediation Model*
+### Figure 1
+
+\noindent \textit{Pre-Registered Parallel Mediation Model}
 
 ![](images/Figure1ProposedSEM.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
 
-**Figure 2**
+### Figure 2
 
-*Pre-Registered Multiple Indicators, Multiple Causes (MIMIC) Model Results*
+\noindent \textit{Pre-Registered Multiple Indicators, Multiple Causes (MIMIC) Model Results}
 
-*Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
+![](images/Figure2MIMICModel.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure.
 
-**Figure 3**
+\newpage 
 
-*Pre-Registered Parallel Mediation Model Results*
+### Figure 3
 
-*Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure. Covariances between state postiive affect and state loneliness were freely estimated but also omitted for simplicity.
+\noindent \textit{Pre-Registered Parallel Mediation Model Results}
+
+![](images/Figure3ParallelMediationResults.png) *Note:* Pretest mood is covaried along all structural paths but is omitted for simplicity in this figure. Covariances between state postiive affect and state loneliness were freely estimated but also omitted for simplicity.
 
 \newpage
 
@@ -360,4 +375,23 @@ AchievedPower <- round(AchievedPower$power*2, 2)
 
   - Additionally, rather than immediately measuring positive affect after the intervention, I will first measure state loneliness and state gratitude. Thinking about loneliness prior to measuring state positive affect may attenuate positive affect scores; however, this was necessary for the exploratory mediation model to satisfy temporal precedence of the mediators. Furthermore, rather than having the full 20-item emotion matrix that the original researchers used, I separated the measurements into three blocks. The order of the blocks (loneliness, gratitude, and positive affect) are the same across participants; however, the order in which each individual item within the block appears is random. Lastly, participants for the original study were recruited from Prolific; however, the current study will recruit University of Califonia 9 San Diego undergraduate students to participate, which will extend the findings to a student population
 
-  - Covariance of mediators
+  - Covariance of mediators: The pre-registered model syntax for the parallel mediation model did not explicitly account for the covariances of state loneliness and state gratitude. Because we had no a prioi reason to assume that state gratitude and state loneliness were uncorrelated, we explicitly estimated the covariances which controls for their potential relationship.
+
+\newpage
+
+# Appendix B: Structural Equation Model Parameter Estimates
+## Exploratory Analysis 2A: Multiple Indicator, Multiple Causes (MIMIC) Model
+
+```{r}
+#| echo: false
+summary(MIMICModel, standardized = TRUE)
+```
+
+\newpage
+
+## Exploratory Analysis 2B: Parallel Mediation Model
+
+```{r}
+#| echo: false
+summary(ParallelMediationModel, standardized = TRUE)
+```
