@@ -43,5 +43,7 @@ License: Creative Commons Attribution-NonCommercial (CC BY-NC)
 
 # Updates
 - **2026, December 1:** Data collection began in mid-November. As of December 1st, data collection has stopped. Data will be analyzed according to the pre-registered statistical analysis plan on Zenodo.
+- **2026, November 18 at 2:54 PM**: Data collection began for the real pre-registered study. Pilot data used to test the code ($n=4$ participants) were discarded.
 
+# DOI for Pre-Registration
 [![DOI](https://zenodo.org/badge/github/1400610441.svg)](https://doi.org/10.5281/zenodo.24210710)
