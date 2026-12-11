@@ -301,7 +301,7 @@ BOOTS_ML_SEM <- function(ModelSyntax, DataSource){
         bootstrap = 10000,         # Number of resamples
         std.lv = TRUE,
         parallel = "multicore",
-        ncpus = 6
+        ncpus = 9
     )
 }
 

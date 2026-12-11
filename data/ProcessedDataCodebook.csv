@@ -1,0 +1,22 @@
+Variable Name,Type,Description,Values/Levels
+Int_ID,Integer,A way to keep track of participants,1 to 230
+Age,Integer,Participant age,18 to 30
+Gender,String,Participants’ self-reported gender,"Female, Male, Prefer not to Disclose, Non-Binary, Transgender Female"
+RacialEthnic,String,People were allowed to mark Hispanic or Latino and no other category.,"Asian, Black or African American, Hispanic or Latino, Middle Eastern, Two or More Races, White, other, I Prefer not to Answer"
+PretestMood,Integer,A 1-item mood measurement taken before the intervention. Higher scores represent better mood.,1 to 7
+Condition,Integer,Experimental condition (randomly assigned),1 = Experimental Letter Writing; 0 = Event List
+Str_Condition,String,Experimental condition (randomly assigned),"ExperimentalLetterWriting, EventList"
+Lonely1,Integer,An indicator for state loneliness,1 to 7
+Lonely2,Integer,An indicator for state loneliness,1 to 7
+Lonely3,Integer,An indicator for state loneliness,1 to 7
+Appreciative,Integer,An indicator for gratitude,1 to 7
+Grateful,Integer,An indicator for gratitude,1 to 7
+Thankful,Integer,An indicator for gratitude,1 to 7
+Content,Integer,An indicator for positive affect,1 to 7
+Happy,Integer,An indicator for positive affect,1 to 7
+Joyful,Integer,An indicator for positive affect,1 to 7
+Pleased,Integer,An indicator for positive affect,1 to 7
+Satisfied,Integer,An indicator for positive affect,1 to 7
+TotalMinutesInStudy,float64,Total time in minutes spent in the entire study. Highly skewed with a long right tail.,0.78 minutes to 95.99 minutes
+PositiveAffect_AveragedScore,float64,"Obtained by averaging across the 5 indicators for positive affect (Content, Happy, Joyful, Pleased, Satisfied).",1 to 7 (Continuous)
+Gratitude_AveragedScore,float64,"Obtained by averaging across the 3 indicators for gratitude (Appreciative, Grateful, Thankful)",1 to 7 (Continuous)
